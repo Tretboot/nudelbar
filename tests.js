@@ -1,5 +1,5 @@
 /* =============================================================================
-   NUDELBAR v2.9.2.8 "Tapper-Ramen" — Unit Tests
+   NUDELBAR v2.9.2.9 "Tapper-Ramen" — Unit Tests
    Node:  node tests.js
    ============================================================================= */
 'use strict';
@@ -40,7 +40,7 @@ function buildBowl(s, broth, toppings) {
 }
 function settle(s, n) { for (var i = 0; i < n; i++) core.tick(s, 0.05); }
 
-console.log('NUDELBAR v2.9.2.8 "Tapper-Ramen" — Core Tests\n');
+console.log('NUDELBAR v2.9.2.9 "Tapper-Ramen" — Core Tests\n');
 
 // 1. Determinismus
 (function () {
@@ -822,6 +822,23 @@ console.log('NUDELBAR v2.9.2.8 "Tapper-Ramen" — Core Tests\n');
   var ei = std.toppings.filter(function (x) { return x.id === 'ei'; })[0];
   eq(ei.price, 3, 'Ei 3 € bei Standard');
   eq(core.menuPrices('unbekannt').level, 'Standard', 'Fallback auf Standard');
+})();
+
+// 59. v2.9.2.9: KAWAII.author ist verdrahtet (toter Pool → Feierabend-Notiz) +
+// jeder KAWAII-Pool ist eine nicht-leere Liste (keine stillen Leerstellen)
+(function () {
+  var fs = require('fs'), path = require('path');
+  var app = fs.readFileSync(path.join(__dirname, 'js/app.js'), 'utf8');
+  assert(Array.isArray(core.KAWAII.author) && core.KAWAII.author.length >= 3, 'KAWAII.author Pool ≥ 3 Zeilen');
+  assert(app.indexOf('KAWAII.author') !== -1, 'KAWAII.author wird in app.js gelesen (kein toter Pool)');
+  var empty = Object.keys(core.KAWAII).filter(function (k) {
+    var v = core.KAWAII[k];
+    if (typeof v === 'string') return false; // z.B. Titel/Label
+    if (Array.isArray(v)) return v.length === 0;
+    if (v && typeof v === 'object') return Object.keys(v).length === 0;
+    return false;
+  });
+  eq(empty.length, 0, 'kein leerer KAWAII-Pool (' + empty.join(', ') + ')');
 })();
 
 console.log('\n' + passed + ' passed, ' + failed + ' failed');

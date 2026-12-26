@@ -30,12 +30,30 @@ while ((m = re2.exec(html))) have[m[1]] = true;
 
 var missing = refIds.filter(function (id) { return !have[id]; });
 
+// v2.9.2.9: Reverse-Check, nur INFO. Eine id in index.html, die app.js nie
+// anfasst, ist nicht automatisch tot (CSS-Hooks, Struktur-Container) — aber
+// unsichtbar zu sein ist die Berufskrankheit dieses Spiels (v2.9.2: zwei male).
+// Also: listen, nicht scheitern.
+var cssAndJs = app + fs.readFileSync(path.join(root, 'style.css'), 'utf8') +
+  fs.readFileSync(path.join(root, 'js/audio.js'), 'utf8');
+var allIds = [];
+var re3 = /id="([^"]+)"/g;
+while ((m = re3.exec(html))) allIds.push(m[1]);
+var unused = allIds.filter(function (id) {
+  return refIds.indexOf(id) === -1 && cssAndJs.indexOf("'" + id + "'") === -1 &&
+    cssAndJs.indexOf('#' + id) === -1 && cssAndJs.indexOf('.' + id) === -1;
+});
+
 console.log('Referenzierte Element-IDs in app.js: ' + refIds.length);
 console.log('Elemente mit id in index.html:      ' + Object.keys(have).length);
 if (missing.length) {
   console.error('');
   console.error('✗ FEHLEN im index.html (Feature wäre tot): ' + missing.join(', '));
   process.exit(1);
+}
+if (unused.length) {
+  console.log('');
+  console.log('ℹ Nie referenzierte ids (nur CSS/Struktur? prüfen): ' + unused.join(', '));
 }
 console.log('');
 console.log('DOM-Vertrag: OK — jede Referenz hat ein Element.');

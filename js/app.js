@@ -1,5 +1,5 @@
 /* =============================================================================
-   NUDELBAR v2.9.2.8 — Frontend / Renderer / Input
+   NUDELBAR v2.9.2.9 — Frontend / Renderer / Input
    -----------------------------------------------------------------------------
    Canvas-2D-Rendering, DOM-Overlays (Start/Shop/Ende/Hilfe), Touch, Controller,
    Tooltips, SFX-Hooks. Keine DOM-Abhängigkeit im Kern — hier läuft nur Anzeige.
@@ -93,8 +93,8 @@
   var isTouch = (window.matchMedia && (window.matchMedia('(pointer: coarse)').matches)) || ('ontouchstart' in window);
 
   /* ---- Audio-Hilfen -------------------------------------------------------- */
+  // v2.9.2.9: sfx('Phase')-Duplikat gestrichen — sfx('Phase') tut exakt dasselbe.
   function sfx(name) { if (audio && audio['sfx' + name]) { try { audio['sfx' + name](); } catch (e) {} } }
-  function sfxPhase() { if (audio && audio.sfxPhase) { try { audio.sfxPhase(); } catch (e) {} } }
 
   /* ---- Setup --------------------------------------------------------------- */
   function buildChefPicker() {
@@ -188,7 +188,7 @@
 
   function requestNextNight() {
     if (game && game.phase === 'between' && game.lastNight !== null) {
-      if (core.startNextNight(game)) { shopSkip = true; sfxPhase(); }
+      if (core.startNextNight(game)) { shopSkip = true; sfx('Phase'); }
     }
   }
 
@@ -243,7 +243,7 @@
     try { localStorage.setItem('nudelbar_played', '1'); hasPlayed = true; } catch(e) {}
     // v2.9.2.6: Neustart zählt (die erste Schicht ist kein Neustart)
     if (hasPlayed) { restarts++; try { localStorage.setItem('nudelbar_restarts', String(restarts)); } catch(e) {} }
-    sfxPhase();
+    sfx('Phase');
   }
 
   /* ---- Game-Schleife ------------------------------------------------------- */
@@ -350,7 +350,7 @@
       if (game && game.phase === 'between' && game.lastNight === null) {
         game.phaseClock = core.CONFIG.BETWEEN_DURATION - 1.8; // Nacht 1 gleich
       }
-      sfxPhase();
+      sfx('Phase');
     }
   }
 
@@ -523,6 +523,11 @@
     } else {
       el.end.classList.remove('dawn');
     }
+    // v2.9.2.9: KAWAII.author war ein toter Pool (seit v1.0 definiert, nie gelesen —
+    // die Fehlerklasse, an der v2.9.2 zwei Features erwischen). Jetzt verdrahtet:
+    // eine Autor-Notiz zum Feierabend. Kosmetik, Math.random ist hier erlaubt.
+    var authorPool = (core.KAWAII && core.KAWAII.author) || [];
+    if (authorPool.length) body += line('📝 Autor', authorPool[Math.floor(Math.random() * authorPool.length)]);
     el.endChrono.innerHTML = body;
     el.endGreta.textContent = GRETA[Math.floor(Math.random() * GRETA.length)];
     el.end.classList.remove('hidden');

@@ -1,5 +1,8 @@
 # NUDELBAR 🍜
 
+**Stand: v2.9.2.9** („Der Quality Pass", 27.12.2026) · 272+ Tests · Sim-Bot 25/25 ·
+DOM-Vertrag grün
+
 Ein kleines, deterministisches Ramen-Bar-Spiel im Neon-CRT-Stil: Bestellungen
 aufnehmen, Brühe und Beilagen kombinieren und die fertigen Schüsseln zu den
 Gästen werfen. Ziel ist es, in 20 Nächten 3.000 € und 55 Reputation zu erreichen.
