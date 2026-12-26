@@ -595,6 +595,12 @@ html, body {
 .neon-name {
   color: var(--cyan);
   text-shadow: 0 0 8px rgba(77, 215, 232, 0.8), 0 0 22px rgba(77, 215, 232, 0.4);
+  /* v2.9.2.9: dezenter Neon-Atem — die Röhre atmet im 3s-Takt */
+  animation: neon-breathe 3s ease-in-out infinite alternate;
+}
+@keyframes neon-breathe {
+  from { text-shadow: 0 0 8px rgba(77, 215, 232, 0.8), 0 0 22px rgba(77, 215, 232, 0.4); }
+  to   { text-shadow: 0 0 10px rgba(77, 215, 232, 1), 0 0 30px rgba(77, 215, 232, 0.6); }
 }
 .event-name {
   font-size: 14px;
@@ -981,3 +987,11 @@ html, body {
 .about-line code { color: var(--cyan); font-family: var(--font); }
 .about-quote { margin-top: 10px; font-size: 11px; font-style: italic; color: rgba(255, 176, 32, 0.85); text-align: center; line-height: 1.5; }
 .about-attr { display: block; margin-top: 4px; font-size: 10px; color: var(--dim); font-style: normal; }
+
+/* ===== v2.9.2.9: reduced motion — Bar ohne Neon-Disco ======================== */
+/* Wer um Empfindlichkeit bittet, bekommt Nudeln ohne Flacker-Show. */
+@media (prefers-reduced-motion: reduce) {
+  .logo-a, .logo-d, .logo-f, .logo-m, .logo-p, .logo-p2, .logo-p3, .logo-p4,
+  .neon-name, .combo { animation: none; }
+  .logo-a, .logo-d, .logo-f, .logo-m, .logo-p, .logo-p2, .logo-p3, .logo-p4 { opacity: 1; }
+}

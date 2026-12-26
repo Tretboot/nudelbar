@@ -88,7 +88,7 @@
   var partyConfettiOn = false;
   var chefAnim = 0;         // Wurfbewegung
   var chefHop = { t: 0, dur: 0.7, tx: 0 };   // v2.6: Koch humpelt zum Zapfhahn
-  var prev = { guests: 0, transit: 0, credits: 0, fryFlash: 0, seatStage: {}, broth: null, party: false, dialog: null, chefMood: null };
+  var prev = { guests: 0, transit: 0, credits: 0, fryFlash: 0, seatStage: {}, broth: null, party: false, dialog: null, chefMood: null, combo: 0 };
   var gpad = { last: {}, focusShown: false };
   var isTouch = (window.matchMedia && (window.matchMedia('(pointer: coarse)').matches)) || ('ontouchstart' in window);
 
@@ -228,7 +228,7 @@
     });
     el.tbName.textContent = game.barName.toUpperCase();
     el.statGoal.textContent = core.CONFIG.WIN_CREDITS;
-    prev = { guests: 0, transit: 0, credits: game.credits, fryFlash: 0, seatStage: {}, party: false, dialog: null, chefMood: null };
+    prev = { guests: 0, transit: 0, credits: game.credits, fryFlash: 0, seatStage: {}, party: false, dialog: null, chefMood: null, combo: 0 };
     el.dialogPanel.classList.add('hidden');
     particles = []; floaters = []; throws = []; shake = 0; chefAnim = 0;
     intro = { active: true, t: 0, dur: 5.0 };
@@ -269,13 +269,18 @@
           if (c.angry) { spawnThrow(seatX(c.seat, seatCount(game.seats.length)), SEAT_Y); sfx('Angry'); shake = 0.5; }
           else { sfx('Happy'); }
         }
-        if (c.stage === 'sipping' && was !== 'sipping') sfx('Slurp');
+        // v2.9.2.9: korrektes Servier-Feedback — kurzer grüner Funkeln-Funk am
+        // Stuhl, wenn der Gast zum Schlürfen anfängt (reine Kosmetik)
+        if (c.stage === 'sipping' && was !== 'sipping') { sfx('Slurp'); burst(seatX(c.seat, seatCount(game.seats.length)), SEAT_Y - 30, '#39ff88', 7); }
         if (c.stage === 'thinking' && was !== 'thinking') sfx('Think');
         if (c.stage === 'lingering' && was !== 'lingering') floater(seatX(c.seat, seatCount(game.seats.length)), SEAT_Y - 60, '💺', '#ffb020');
       }
       prev.seatStage[i] = c ? c.stage : null;
     }
     if (cr > prev.credits) sfx('Coin');
+    // v2.9.2.9: Combo-Meilenstein — alle 10er gibt's was zum Ruhm (Kosmetik)
+    if (game.combo >= 10 && game.combo % 10 === 0 && game.combo > prev.combo) floater(W / 2, 190, '🔥 ' + game.combo + '× COMBO 🔥', '#ffb020');
+    prev.combo = game.combo;
     // v2.6: Koch humpelt zum Zapfhahn, wenn Brühe reingießt
     if (game.bowl.broth && !prev.broth) {
       var bi = core.BROTHS.indexOf(core.brothOf(game.bowl.broth));
@@ -340,6 +345,10 @@
     // Dampf über der Arbeitsschüssel
     if (game && game.bowl.broth && Math.random() < 0.4) {
       particles.push({ x: WORK_BOWL.x + (Math.random() - 0.5) * 30, y: WORK_BOWL.y - 10, vx: (Math.random() - 0.5) * 10, vy: -30 - Math.random() * 20, life: 0.9, max: 0.9, color: 'rgba(255,255,255,0.5)', size: 3 + Math.random() * 3, grav: -20 });
+    }
+    // v2.9.2.9: Fritteuse brutzelt sichtbar — Öl-Dampf, solange sie cooldownet
+    if (game && game.fryCooldown > 0 && Math.random() < 0.5) {
+      particles.push({ x: FRYER.x + (Math.random() - 0.5) * 40, y: FRYER.y - 14, vx: (Math.random() - 0.5) * 12, vy: -36 - Math.random() * 24, life: 0.7, max: 0.7, color: 'rgba(255,220,120,0.45)', size: 2 + Math.random() * 3, grav: -30 });
     }
   }
   function updateIntro(dt) {
