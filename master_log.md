@@ -88,12 +88,23 @@ Laufendes Protokoll: was gebaut, was verworfen, was noch offen.
     (CSS-Grauen-Gradient + warme Titel/Greta-Farben) + Chronicle-Zeile
     „Die Stadt wacht auf. Der Dashi nicht." Kern: `chronicle().dawn`
     (true nur bei kompletter Kampagne). Test 57 (265 gesamt).
-19. **v2.9.2.8 (aktuell):** „Die Speisekarte" — v3.5-Item vorgezogen:
+19. **v2.9.2.8:** „Die Speisekarte" — v3.5-Item vorgezogen:
     `menuPrices(levelId)` rein im Kern (Basis × priceMult, Freischalt-Nacht);
     neues Overlay #card-screen (K / Button), echte Preise der aktuellen
     Stufe, 🔒 für gesperrte, Auto-Schließen außerhalb der Nacht. Test 58
     (272 gesamt). Zusätzlich neues Release-Paket v2.9.2.8 (enthält
     v2.9.2.5–.8) inkl. SHA-256-Sidecar.
+20. **v2.9.2.9 (aktuell):** „Der Quality Pass" — kein Feature, nur Feinschliff,
+    gemacht von einem einzelnen Modell: **Qwen4 35B A3B FP8** (Kette:
+    Sonett/Mammut/Commander/Haiku → Prüfer → Einzel-Entwickler → Qwen4).
+    Code: `sfxPhase`-Duplikat entfernt; toter `KAWAII.author`-Pool in den
+    Endscreen verdrahtet („📝 Autor") + Test 59 (alle KAWAII-Pools gefüllt);
+    dom-check um Reverse-Info-Check erweitert; 16 SFX verifiziert (alle
+    verdrahtet, AUDIO.md hatte recht). Feel (nur Frontend): Fritteusen-Dampf,
+    Servier-Funkeln am Stuhl, Combo-Meilenstein alle 10er. GFX: Neon-Atem
+    (`.neon-name`) + `prefers-reduced-motion`. Doku: Studio-Besetzung
+    entschieden (LORE.md: zwei Erzähl-Ebenen, v3.0 entblockt), README-Header,
+    zwei Wand-Zitate. Tests 59 (275 gesamt), Sim 25/25 unverändert (Ø 6.8).
 
 ## Offene Fragen / nächste Schritte
 - [ ] **Visuelle QA im Browser** (Mensch): Titelbildschirm, Menü, Party, Aim-Linie,
@@ -103,7 +114,7 @@ Laufendes Protokoll: was gebaut, was verworfen, was noch offen.
 - [ ] `app.js` (1.500+ Zeilen) aufteilen — Plan steht in `special_edition/tech-paper.md`.
 - [ ] v2.7-Lücke im Patchlog: wer das Git-/Datei-Log hat, möge sie füllen.
 - [ ] Content: v2.1-Persona-Bibeln (`content/personas/` im Alt-Ordner) nachportieren?
-- [ ] Balance: Sim-Bot gewinnt 25/25 in Ø 6.5 Nächten — `CONFIG` ist der Drehknopf
+- [ ] Balance: Sim-Bot gewinnt 25/25 in Ø 6.8 Nächten (Stand v2.9.2.9) — `CONFIG` ist der Drehknopf
       (`WIN_CREDITS`, `CLEAN_BONUS`, `FORGIVE_BASE`, `BASE_SPAWN`).
 
 > **Stand 12.10.2026:** Diese Punkte sind weitergedacht in `todo.md`

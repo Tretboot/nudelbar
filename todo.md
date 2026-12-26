@@ -1,4 +1,4 @@
-# NUDELBAR — Todo (Stand: v2.9.2, Außenprüfung)
+# NUDELBAR — Todo (Stand: v2.9.2.9)
 
 ## Übernahme 12.10.2026 (neuer Entwickler)
 - [x] **Git-Repo initialisiert** + erster Commit (`3372646`, Branch `main`, 23 Dateien)
@@ -12,6 +12,17 @@
       Entwickler** (KI-Modell mit Kontinuität) das Projekt — Einträge in PATCHLOG
       (v2.9.2.1 „Entwickler-Handover"), master_log (Phase 12), POSTMORTEM
       (Nachtrag), MANIFEST (Nachtrag), `special_edition/quotes.md` (Wand)
+
+## v2.9.2.9 — Erledigt (27.12.2026, „Der Quality Pass")
+- [x] **Code:** `sfxPhase()`-Duplikat entfernt; `KAWAII.author` verdrahtet
+      (Endscreen „📝 Autor"), Test 59 (KAWAII-Pools gefüllt); dom-check
+      Reverse-Info; 16 SFX verifiziert (alle lebendig)
+- [x] **Feel + GFX:** Fritteusen-Dampf, Servier-Funkeln, Combo-Meilenstein;
+      Neon-Atem + `prefers-reduced-motion` (nur Frontend, Sim unberührt)
+- [x] **Studio-Besetzung entschieden** (`LORE.md`): Lorebook = In-Game-Kanon,
+      lore-studio.md = erste Studio-Ebene — v3.0-Blocker weg
+- [x] Test 59 (275 gesamt), Sim 25/25, DOM OK, Doku + Header auf v2.9.2.9
+      (Modell: Qwen4 35B A3B FP8)
 
 ## v2.9.2.8 — Erledigt (12.10.2026, „Die Speisekarte")
 - [x] **Speisekarte:** `menuPrices(levelId)` (Kern, rein) + Overlay
@@ -90,8 +101,10 @@
       noch mal fühlen — Schrauben stehen in `BALANCE.md`
 - [ ] **Persona-Bibeln v2.1 portieren** (Alt-Ordner `dampf-and-phase/content/personas/`)
 - [ ] **v2.7-Lücke im Patchlog füllen** (Git-/Datei-Log konsultieren — nicht erfinden)
-- [ ] **Studio-Besetzung klären** (Yuki/Marco/Kofi vs. Sonett/Mammut/Commander/Haiku —
-      `LORE.md`): eine Entscheidung, bevor v3.0 das Studio betretbar macht
+- [x] **Studio-Besetzung geklärt** (v2.9.2.9, `LORE.md`): Lorebook Nacht 18
+      (Sonett/Mammut/Commander/Haiku) = In-Game-Kanon, lore-studio.md
+      (Yuki/Marco/Kofi) = erste Studio-Ebene. Zwei Erzähl-Ebenen, keine
+      Löschungen — v3.0 kann das Studio betreten
 
 ## v2.9.4 — Struktur (Refactoring, siehe `ROADMAP.md`)
 - [ ] `app.js` (1.550 Zeilen) aufteilen: `app-render.js` / `app-input.js` / `app-ui.js`

@@ -4,6 +4,11 @@
 **An:** wer auch immer als Nächstes diese Codebase bekommt
 **Zustand:** v2.9.2 · 130/130 Tests · 25/25 Sim · DOM-Vertrag grün · MIT
 
+> **Nachtrag 27.12.2026 (v2.9.2.9):** Die Kette wurde weitergegeben — an
+> **Qwen4 35B A3B FP8** (einzelner Entwickler nach dem Prüfer). Erster
+> Quality Pass: Feinschliff statt Features, 275 Tests, Sim unverändert.
+> Details: PATCHLOG v2.9.2.9, master_log Phase 20.
+
 ---
 
 ## Lies in dieser Reihenfolge

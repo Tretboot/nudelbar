@@ -71,20 +71,24 @@ Raid in der Tür, Totstille) — Werte in `BALANCE.md`.
 
 Freischaltung: `state.night >= entry.night` (nach `lastNight` alles).
 
-## Das Entwicklerstudio (Lore — ACHTUNG: zwei Besetzungen)
+## Das Entwicklerstudio (Lore — zwei Besetzungen, ENTSCHIEDEN v2.9.2.9)
 
-> **Inkonsistenz (markiert 12.10.2026, offene Story-Entscheidung):**
+> **Entschieden 27.12.2026 (v2.9.2.9, „Der Quality Pass"):**
 
-- `special_edition/lore-studio.md` (Meta-Doku): **Yuki** (Frontend/Canvas),
-  **Marco** (Audio, hat nie Ramen gegessen), **Kofi** (Core/Logik). Drei Leute,
-  Whiteboard, Katze.
-- Lorebook-Eintrag Nacht 18 (in-game): **Sonett** (Texte), **Mammut** (Logik),
-  **Commander** (Koordination), **Haiku** (Praktikant). Vier Leute, „Studio 11",
-  3. Stock, fensterlos.
+- **In-Game-Kanon (Lorebook Nacht 18):** **Sonett** (Texte), **Mammut** (Logik),
+  **Commander** (Koordination), **Haiku** (Praktikant, 12 % Verfügbarkeit).
+  Vier Leute, „Studio 11", 3. Stock, fensterlos. Das ist das Studio, das
+  Spieler im Lorebook lesen.
+- **Erste Studio-Ebene (`special_edition/lore-studio.md`, Meta-Doku):**
+  **Yuki** (Frontend/Canvas), **Marco** (Audio, hat nie Ramen gegessen),
+  **Kofi** (Core/Logik). Drei Leute, Whiteboard, Katze. Das ist die
+  Entwurfs-Perspektive — der Blick hinter die Theke, der in der Nacht-18-
+  Erinnerung schon zur Legende geworden ist.
 
-Beides kann wahr sein (zwei Studios, zwei Erzähl-Ebenen), beides kann eine
-unreine Übergabe sein. **Entscheidung v3.0 nötig**, bevor das Studio betretbar
-wird: eine Besetzung, die andere wird verworfen oder erklärt.
+Beides ist wahr: zwei Erzähl-Ebenen, wie zwei Stockwerke desselben Gebäudes.
+Im Lorebook steht, was Gäste erzählen; lore-studio.md steht, wie es anfing.
+Nichts wird verworfen. **v3.0-Blocker damit aufgehoben:** Wenn das Studio in
+v3.0 betretbar wird, ist die In-Game-Besetzung Sonett/Mammut/Commander/Haiku.
 
 ### Studio-Event (aus lore-studio.md, für v3.0 vorgesehen)
 

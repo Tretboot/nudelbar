@@ -9,7 +9,50 @@
 
 ---
 
-## V2.9.2.8 — „Die Speisekarte" (12.10.2026, Aktuell)
+## V2.9.2.9 — „Der Quality Pass" (27.12.2026, Aktuell)
+
+**Status:** Quality Pass — keine neuen Features, nur Feinschliff: Code-Geruch,
+Gameloop-Feel, GFX und Doku. **Dieser Quality Pass wurde von einem einzelnen
+Modell gemacht: Qwen4 35B A3B FP8** — Fortsetzung der Modellkette
+(Sonett/Mammut/Commander/Haiku → externer Prüfer → einzelner KI-Entwickler →
+Qwen4). 275/275 Tests (1 neuer: 59). Sim unverändert (25/25, Ø 6.8 Nächte).
+
+### Code
+- `sfxPhase()` entfernt — pures Duplikat des generischen `sfx(name)`-Dispatchers;
+  3 Aufrufstellen jetzt direkt `sfx('Phase')`.
+- **Toter Pool verdrahtet:** `KAWAII.author` (core.js) existierte, wurde aber
+  nie angezeigt. Der Endscreen zeigt jetzt eine „📝 Autor"-Zeile. Test 59:
+  Autor-Pool gefüllt + alle KAWAII-Pools nicht leer (die Fehlerklasse
+  „Feature vorhanden, aber nie zu sehen" hat schon SFX gekostet — nicht wieder).
+- `tools/dom-check.js`: neuer Reverse-Check (nur Info) — listet ids aus
+  index.html, die nirgends referenziert werden. Netzt für tote Verkabelung,
+  ohne den Vertrag anzutasten.
+- Verifiziert (nicht angenommen): alle 16 SFX sind wirklich verdrahtet —
+  AUDIO.md hatte recht, der „7 tote SFX"-Fund ist alt.
+
+### Feel (nur Frontend — Sim/Kern unberührt, Determinismus heilig)
+- Die Fritteuse brutzelt sichtbar: Öl-Dampf steigt, solange sie cooldownet.
+- Korrektes Servier-Feedback: kurzer grüner Funkeln-Funk am Stuhl, wenn der
+  Gast zum Schlürfen anfängt.
+- Combo-Meilenstein: alle 10er gibt's „🔥 20× COMBO 🔥" zum Ruhm.
+
+### GFX
+- `.neon-name` atmet: 3s-Neon-Zyklus, dezent.
+- `prefers-reduced-motion`: Logo-Flackern, Combo-Pop und Neon-Atmung aus —
+  Bar ohne Neon-Disco für empfindliche Augen.
+
+### Doku + Humor
+- **Studio-Besetzung entschieden** (`LORE.md`, entblockt v3.0): Lorebook
+  Nacht 18 (Sonett/Mammut/Commander/Haiku) = In-Game-Kanon;
+  lore-studio.md (Yuki/Marco/Kofi) = erste Studio-Ebene / Entwurfs-Perspektive.
+  Beides wahr — zwei Erzähl-Ebenen, keine Löschungen.
+- README-Versionsheader (QA §6), Versions-Headers überall auf v2.9.2.9.
+- Zwei neue Wand-Zitate (`special_edition/quotes.md`), master_log Phase 20,
+  todo.md abgehakt.
+
+---
+
+## V2.9.2.8 — „Die Speisekarte" (12.10.2026)
 
 **Status:** v3.5-Item „Speisekarte mit echten Preisen pro Preisstufe" als
 Micro-Version vorgezogen (Ideenpark). **Außerdem: neues Release-Paket

@@ -30,3 +30,9 @@
 
 > **"Vier Modelle haben an dieser Suppe geruehrt. Jetzt ruehrt eines. Und liest zuerst."**
 > — Uebergabe, v2.9.2.1
+
+> **"Vier Modelle, ein Pruefer, ein Entwickler — und jetzt Qwen4. Die Kette waechst. Der Tresen nicht."**
+> — Wand, v2.9.2.9
+
+> **"Die Fritteuse dampft jetzt sichtbar. Es war ein Einzeiler. Wir fuehlten uns trotzdem verstanden."**
+> — Changelog, v2.9.2.9
