@@ -738,6 +738,46 @@ html, body {
 .dialog-opt:hover { background: rgba(77, 215, 232, 0.16); border-color: var(--cyan); }
 .dialog-hint { margin: 7px 0 0; font-size: 11px; color: var(--dim); }
 
+/* ===== v2.9.2.10: Der Lehrling — Nacht-1-Coach =================================
+   Ein Zettel an der Küche, so freundlich wie ein Lehrling und etwa so geduldig. */
+.coach {
+  position: absolute;
+  bottom: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(640px, 92%);
+  background: rgba(14, 18, 10, 0.94);
+  border: 1px solid rgba(255, 176, 32, 0.55);
+  border-radius: 10px;
+  box-shadow: 0 0 18px rgba(255, 176, 32, 0.22), inset 0 0 24px rgba(255, 176, 32, 0.05);
+  padding: 9px 14px;
+  z-index: 26;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.45;
+  animation: coach-in 0.35s ease-out;
+}
+.coach .coach-tag {
+  display: inline-block;
+  margin-right: 8px;
+  padding: 1px 7px;
+  border: 1px solid rgba(255, 176, 32, 0.5);
+  border-radius: 6px;
+  color: var(--amber);
+  font-size: 11px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.coach.nudge { animation: coach-nudge 1.6s ease-in-out infinite; }
+@keyframes coach-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+@keyframes coach-nudge {
+  0%, 100% { box-shadow: 0 0 18px rgba(255, 176, 32, 0.22), inset 0 0 24px rgba(255, 176, 32, 0.05); }
+  50% { box-shadow: 0 0 30px rgba(255, 176, 32, 0.5), inset 0 0 24px rgba(255, 176, 32, 0.1); }
+}
+
 /* v2.9.2.3: Abzeichen (Endscreen) */
 .badges-line { margin-top: 6px; }
 .badge {
@@ -992,6 +1032,6 @@ html, body {
 /* Wer um Empfindlichkeit bittet, bekommt Nudeln ohne Flacker-Show. */
 @media (prefers-reduced-motion: reduce) {
   .logo-a, .logo-d, .logo-f, .logo-m, .logo-p, .logo-p2, .logo-p3, .logo-p4,
-  .neon-name, .combo { animation: none; }
+  .neon-name, .combo, .coach { animation: none; }
   .logo-a, .logo-d, .logo-f, .logo-m, .logo-p, .logo-p2, .logo-p3, .logo-p4 { opacity: 1; }
 }

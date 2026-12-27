@@ -8,6 +8,11 @@
 > **Qwen4 35B A3B FP8** (einzelner Entwickler nach dem Prüfer). Erster
 > Quality Pass: Feinschliff statt Features, 275 Tests, Sim unverändert.
 > Details: PATCHLOG v2.9.2.9, master_log Phase 20.
+>
+> **Nachtrag 27.12.2026 (v2.9.2.10):** Dasselbe Modell, zweiter Auftrag:
+> Echter Browser-Playtest (der Kern war heil — die Erklärungen nicht).
+> „Der Lehrling": `#coach`, 4-Schritt-Einweisung für Nacht 1, nur Frontend.
+> Details: PATCHLOG v2.9.2.10, master_log Phase 21.
 
 ---
 

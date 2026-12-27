@@ -9,7 +9,37 @@
 
 ---
 
-## V2.9.2.9 — „Der Quality Pass" (27.12.2026, Aktuell)
+## V2.9.2.10 — „Der Lehrling" (27.12.2026, Aktuell)
+
+**Status:** Klarheits-Patch. Ein Tester spielte Nacht 1 und meldete:
+„Ich glaub das Spiel ist jetzt auch Kaputt, wür müssen ja irgendwie erstmal
+eine Schlüssel Nehmen und die dann Füllen können?" — Diagnose durch echten
+Browser-Test (Headless-Chromium, `file://` UND `http://`): **Das Spiel ist
+nicht kaputt.** Es startet, Gäste kommen, Suppen werden serviert (treffer = €,
+daneben = Ruf). Der echte Befund: Nacht 1 hatte **keine sichtbare Anleitung**.
+Kein Eingangs-Log, forty Sekunden stiller Uhr-Starren. „Schlüssel … füllen"
+war vermutlich „Schüssel … füllen" — die Schleife wurde halb verstanden, aber
+niemals gezeigt.
+
+### Der Lehrling (nur Frontend — der Kern merkt nichts)
+- Neuer `#coach`-Zettel an der Küche: 4-Schritt-Einweisung, nur Nacht 1,
+  schreitet voran, was wirklich passiert (Gast setzt sich → Brühe →
+  Beilage → Wurf). Nach 22 s Augenreiben: freundlicher Nudge (Puls).
+  Nach dem ersten Wurf zieht sich der Lehrling zurück — er klebt nicht.
+- I18N DE/EN; Language-Switch (L) wirkt live auf den laufenden Lehrling.
+- Kein Sim-/Kern-Change: `updateCoach()` liest nur Spielzustand. Determinismus
+  unangetastet, Sim-Ausgabe identisch.
+
+### Verifikation
+- Echter Browser-Playtest (Headless): Start, Intro, Gäste, Servieren, Hilfe-
+  Overlay, Sprachswitch, Coach-Sequenz — alles grün. Einzige 404: favicon.ico
+  (kosmetisch, war schon immer so).
+- 275/275 Tests, Sim 25/25 (Ø 6.8 Nächte, identisch), DOM-Vertrag OK.
+- Versions-Header überall auf v2.9.2.10.
+
+---
+
+## V2.9.2.9 — „Der Quality Pass" (27.12.2026)
 
 **Status:** Quality Pass — keine neuen Features, nur Feinschliff: Code-Geruch,
 Gameloop-Feel, GFX und Doku. **Dieser Quality Pass wurde von einem einzelnen

@@ -94,7 +94,7 @@ Laufendes Protokoll: was gebaut, was verworfen, was noch offen.
     Stufe, 🔒 für gesperrte, Auto-Schließen außerhalb der Nacht. Test 58
     (272 gesamt). Zusätzlich neues Release-Paket v2.9.2.8 (enthält
     v2.9.2.5–.8) inkl. SHA-256-Sidecar.
-20. **v2.9.2.9 (aktuell):** „Der Quality Pass" — kein Feature, nur Feinschliff,
+20. **v2.9.2.9:** „Der Quality Pass" — kein Feature, nur Feinschliff,
     gemacht von einem einzelnen Modell: **Qwen4 35B A3B FP8** (Kette:
     Sonett/Mammut/Commander/Haiku → Prüfer → Einzel-Entwickler → Qwen4).
     Code: `sfxPhase`-Duplikat entfernt; toter `KAWAII.author`-Pool in den
@@ -105,6 +105,14 @@ Laufendes Protokoll: was gebaut, was verworfen, was noch offen.
     (`.neon-name`) + `prefers-reduced-motion`. Doku: Studio-Besetzung
     entschieden (LORE.md: zwei Erzähl-Ebenen, v3.0 entblockt), README-Header,
     zwei Wand-Zitate. Tests 59 (275 gesamt), Sim 25/25 unverändert (Ø 6.8).
+21. **v2.9.2.10 (aktuell):** „Der Lehrling" — Klarheits-Patch. Echter
+    Browser-Playtest (Headless, `file://` + `http://`) bewies: Das Spiel ist
+    nicht kaputt (Servieren funktioniert, 404 nur favicon) — Nacht 1 hatte
+    nur keine sichtbare Anleitung („Schlüssel nehmen und füllen" war
+    vermutlich „Schüssel"). Neu: `#coach` — 4-Schritt-Einweisung für Nacht 1,
+    schreitet per echtem Spielzustand voran, Nudge nach 22 s, Reinfall nach
+    erstem Wurf. Nur Frontend (liest den Kern, schreibt ihn nie), DE/EN live
+    schaltbar. Tests 275, Sim 25/25 unverändert (Ø 6.8), DOM OK.
 
 ## Offene Fragen / nächste Schritte
 - [ ] **Visuelle QA im Browser** (Mensch): Titelbildschirm, Menü, Party, Aim-Linie,
@@ -114,7 +122,7 @@ Laufendes Protokoll: was gebaut, was verworfen, was noch offen.
 - [ ] `app.js` (1.500+ Zeilen) aufteilen — Plan steht in `special_edition/tech-paper.md`.
 - [ ] v2.7-Lücke im Patchlog: wer das Git-/Datei-Log hat, möge sie füllen.
 - [ ] Content: v2.1-Persona-Bibeln (`content/personas/` im Alt-Ordner) nachportieren?
-- [ ] Balance: Sim-Bot gewinnt 25/25 in Ø 6.8 Nächten (Stand v2.9.2.9) — `CONFIG` ist der Drehknopf
+- [ ] Balance: Sim-Bot gewinnt 25/25 in Ø 6.8 Nächten (Stand v2.9.2.10) — `CONFIG` ist der Drehknopf
       (`WIN_CREDITS`, `CLEAN_BONUS`, `FORGIVE_BASE`, `BASE_SPAWN`).
 
 > **Stand 12.10.2026:** Diese Punkte sind weitergedacht in `todo.md`

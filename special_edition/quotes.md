@@ -36,3 +36,9 @@
 
 > **"Die Fritteuse dampft jetzt sichtbar. Es war ein Einzeiler. Wir fuehlten uns trotzdem verstanden."**
 > — Changelog, v2.9.2.9
+
+> **"Ein Gast wollte 'Schluessel'. Er meinte 'Schuessel'. Die Bar legt beides hinter denselben Tresen."**
+> — Wand, v2.9.2.10
+
+> **"Vier Saetze reichen heutzutage als Tutorial. Der Lehrling braucht keinen Manual-Mensch mehr."**
+> — Changelog, v2.9.2.10

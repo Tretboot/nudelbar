@@ -1,5 +1,5 @@
 /* =============================================================================
-   NUDELBAR v2.9.2.9 — Frontend / Renderer / Input
+   NUDELBAR v2.9.2.10 — Frontend / Renderer / Input
    -----------------------------------------------------------------------------
    Canvas-2D-Rendering, DOM-Overlays (Start/Shop/Ende/Hilfe), Touch, Controller,
    Tooltips, SFX-Hooks. Keine DOM-Abhängigkeit im Kern — hier läuft nur Anzeige.
@@ -27,6 +27,7 @@
     endTitle: $('end-title'), endEnding: $('end-ending'),
     endStats: $('end-stats'), endChrono: $('end-chrono-body'), endGreta: $('end-greta'),
     canvas: $('stage'), combo: $('combo'), tooltip: $('tooltip'), touchpad: $('touchpad'), log: $('log'),
+    coach: $('coach'),
     btnMenu: $('btn-menu'), menu: $('menu-screen'), menuSound: $('menu-sound'),
     menuMusicVol: $('menu-music-vol'), menuLang: $('menu-lang'), menuTrack: $('menu-track'),
     menuResume: $('menu-resume'), menuQuit: $('menu-quit'),
@@ -227,6 +228,7 @@
       priceLevel: priceLevel
     });
     el.tbName.textContent = game.barName.toUpperCase();
+    coachReset(); // v2.9.2.10: jede neue Bar fängt beim Lehrling von vorn an
     el.statGoal.textContent = core.CONFIG.WIN_CREDITS;
     prev = { guests: 0, transit: 0, credits: game.credits, fryFlash: 0, seatStage: {}, party: false, dialog: null, chefMood: null, combo: 0 };
     el.dialogPanel.classList.add('hidden');
@@ -246,6 +248,43 @@
     sfx('Phase');
   }
 
+  /* ---- v2.9.2.10: Der Lehrling — Nacht-1-Coach -------------------------------
+     Reines Frontend: liest nur Spielzustand, schreibt nie in den Kern. Der Kern
+     bleibt deterministisch, der Lehrling bleibt ulkig. Motivation: Ein Tester
+     wollte „eine Schlüssel nehmen und füllen\" — nach 40 Sekunden Starren. */
+  var coach = { step: -1, t: 0, threw: false, done: false, nudged: false };
+  function coachReset() {
+    coach = { step: -1, t: 0, threw: false, done: false, nudged: false };
+    el.coach.classList.add('hidden');
+    el.coach.classList.remove('nudge');
+  }
+  function coachWaiting() {
+    for (var i = 0; i < game.seats.length; i++) if (game.seats[i] && game.seats[i].stage === 'waiting') return true;
+    return false;
+  }
+  function coachRender() {
+    if (coach.step < 0 || coach.done) { el.coach.classList.add('hidden'); return; }
+    el.coach.innerHTML = '<span class="coach-tag">' + T_('game.coachTag') + ' ' + (coach.step + 1) + '/4</span>' + T_('game.coach' + coach.step);
+    el.coach.classList.remove('hidden');
+  }
+  function updateCoach(dt) {
+    if (!game || coach.done) return;
+    if (game.phase !== 'night' || game.night > 1 || (intro && intro.active)) { el.coach.classList.add('hidden'); el.coach.classList.remove('nudge'); return; }
+    var target = coach.step < 0 ? 0 : coach.step;
+    if (target === 0 && (coachWaiting() || game.bowl.broth)) target = 1;
+    if (target <= 1 && game.bowl.broth) target = 2;
+    if (target <= 2 && coach.threw) target = 3;
+    if (target !== coach.step) {
+      coach.step = target; coach.t = 0; coach.nudged = false;
+      el.coach.classList.remove('nudge');
+      coachRender();
+    }
+    coach.t += dt;
+    // Wer länger als 22 s nur zusieht, bekommt einen freundlichen Stoß ( Kosmetik ).
+    if (coach.t > 22 && !coach.nudged && coach.step < 3) { coach.nudged = true; el.coach.classList.add('nudge'); }
+    if (coach.step === 3 && coach.t > 9) { coach.done = true; el.coach.classList.add('hidden'); }
+  }
+
   /* ---- Game-Schleife ------------------------------------------------------- */
   function countGuests() { var n = 0; for (var i = 0; i < game.seats.length; i++) if (game.seats[i]) n++; return n; }
 
@@ -259,6 +298,7 @@
       var lastT = game.inTransit[game.inTransit.length - 1];
       if (lastT && lastT.byEmployee) sfx('Dispatch');
       else { sfx('Throw'); chefAnim = 0.4; }
+      coach.threw = true; // v2.9.2.10: Lehrling weiß jetzt: Werfen kann der Koch
     }
     if (game.fryFlash > 0 && prev.fryFlash === 0) sfx('Cook');
     for (var i = 0; i < game.seats.length; i++) {
@@ -307,6 +347,7 @@
       if (game.chefMood.emoji === '😋') sfx('ZenJiru');  // leere Schüssel (Zen-jiru)
     }
     prev.chefMood = game.chefMood;
+    updateCoach(dt); // v2.9.2.10: Lehrling schaut mit — nur Kosmetik, nie Kern
   }
 
   function spawnThrow(x, y) {
@@ -1383,13 +1424,21 @@
     de: {
       hud: { night: "Nacht", time: "Uhr", currency: "€", rep: "Reputation", goal: "€-Ziel" },
       shop: { stock: "Vorrat", upgrades: "Upgrades", price: "Preisniveau", nextNight: "Nächste Nacht", kitchen: "Küche — Nudelbar" },
-      game: { ready: "BEREIT", serve: "SERVIEREN", entrance: "EINGANG", menu: "SPEISEKARTE", pause: "PAUSE", pauseHint: "P zum Fortsetzen · ? Hilfe", dialogTitle: "Gast fragt", dialogHint: "Klick = Antwort · 12 s, sonst neutral · Gut oder schlecht färbt den Gast" },
+      game: { ready: "BEREIT", serve: "SERVIEREN", entrance: "EINGANG", menu: "SPEISEKARTE", pause: "PAUSE", pauseHint: "P zum Fortsetzen · ? Hilfe", dialogTitle: "Gast fragt", dialogHint: "Klick = Antwort · 12 s, sonst neutral · Gut oder schlecht färbt den Gast",
+        coachTag: "LEHRLING", coach0: "Ein Gast setzt sich und denkt sich was aus — die Blase über seinem Kopf IST die Bestellung. Geduld, die Brühe blubbert auch nicht schneller.",
+        coach1: "Brühe ins Becken: Tasten 1–4 (oder die Töpfe links anklicken).",
+        coach2: "Beilage obendrauf (mhm): A S D F G. X leert die Schüssel, R brutzelt Extra.",
+        coach3: "Enter = Schüssel zum wartenden Gast werfen. Treffer = € + Ruf, daneben fliegt etwas zurück. ? zeigt alle Tasten. Die Gasse gehört dir (vorbehaltlich der Stadt)." },
       title: { start: "Schicht beginnen", intro: "Intro ansehen", chronicle: "Stammgast-Chronik", tagline: "Die Stadt fröstelt. Der Dashi nicht.", controls: "↑↓ wählen · Enter starten · M Ton" }
     },
     en: {
       hud: { night: "Night", time: "Time", currency: "€", rep: "Reputation", goal: "€ Goal" },
       shop: { stock: "Stock", upgrades: "Upgrades", price: "Price Level", nextNight: "Next Night", kitchen: "Kitchen — Noodle Bar" },
-      game: { ready: "READY", serve: "SERVE", entrance: "ENTRANCE", menu: "MENU", pause: "PAUSE", pauseHint: "P to resume · ? Help", dialogTitle: "Guest asks", dialogHint: "Click to answer · 12 s, then neutral · Good or bad colors the guest" },
+      game: { ready: "READY", serve: "SERVE", entrance: "ENTRANCE", menu: "MENU", pause: "PAUSE", pauseHint: "P to resume · ? Help", dialogTitle: "Guest asks", dialogHint: "Click to answer · 12 s, then neutral · Good or bad colors the guest",
+        coachTag: "APPRENTICE", coach0: "A guest sits down and thinks of something — the bubble above their head IS the order. Patience; the dashi doesn't hurry either.",
+        coach1: "Pour broth: keys 1–4 (or click the pots on the left).",
+        coach2: "Topping on top (mhm): A S D F G. X empties the bowl, R fries extras.",
+        coach3: "Enter = throw the bowl to the oldest waiting guest. Hit = € + rep; miss and something flies back. ? shows all keys. The alley is yours (the city, pending review)." },
       title: { start: "Start Shift", intro: "Watch Intro", chronicle: "Regulars Chronicle", tagline: "The city shivers. The dashi doesn't.", controls: "↑↓ select · Enter start · M sound" }
     }
   };
@@ -1433,6 +1482,7 @@
       statKs[3].innerHTML = T_('hud.rep') + ' <span id="stat-rep-num">' + (game ? Math.round(game.reputation) : 10) + '</span>/100';
       statKs[4].textContent = T_('hud.goal');
     }
+    coachRender(); // v2.9.2.10: Lehrling spricht jetzt die neue Sprache
     sfx('Click');
   }
 

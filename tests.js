@@ -1,5 +1,5 @@
 /* =============================================================================
-   NUDELBAR v2.9.2.9 "Tapper-Ramen" — Unit Tests
+   NUDELBAR v2.9.2.10 "Tapper-Ramen" — Unit Tests
    Node:  node tests.js
    ============================================================================= */
 'use strict';
@@ -40,7 +40,7 @@ function buildBowl(s, broth, toppings) {
 }
 function settle(s, n) { for (var i = 0; i < n; i++) core.tick(s, 0.05); }
 
-console.log('NUDELBAR v2.9.2.9 "Tapper-Ramen" — Core Tests\n');
+console.log('NUDELBAR v2.9.2.10 "Tapper-Ramen" — Core Tests\n');
 
 // 1. Determinismus
 (function () {

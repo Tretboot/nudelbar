@@ -1,4 +1,4 @@
-# NUDELBAR — Todo (Stand: v2.9.2.9)
+# NUDELBAR — Todo (Stand: v2.9.2.10)
 
 ## Übernahme 12.10.2026 (neuer Entwickler)
 - [x] **Git-Repo initialisiert** + erster Commit (`3372646`, Branch `main`, 23 Dateien)
@@ -12,6 +12,15 @@
       Entwickler** (KI-Modell mit Kontinuität) das Projekt — Einträge in PATCHLOG
       (v2.9.2.1 „Entwickler-Handover"), master_log (Phase 12), POSTMORTEM
       (Nachtrag), MANIFEST (Nachtrag), `special_edition/quotes.md` (Wand)
+
+## v2.9.2.10 — Erledigt (27.12.2026, „Der Lehrling")
+- [x] **Echter Browser-Playtest** (Headless-Chromium, `file://` + `http://`):
+      Das Spiel ist NICHT kaputt — Nacht 1 hatte nur keine Anleitung
+      (Diagnose + Wortlaut des Fundes in PATCHLOG v2.9.2.10)
+- [x] **Der Lehrling:** `#coach` — 4-Schritt-Einweisung nur Nacht 1,
+      schreitet per echtem Spielzustand voran, Nudge nach 22 s, nur
+      Frontend (Kern wird gelesen, nie geschrieben), DE/EN
+- [x] Test 275, Sim 25/25 (Ø 6.8, identisch), DOM OK, Header v2.9.2.10
 
 ## v2.9.2.9 — Erledigt (27.12.2026, „Der Quality Pass")
 - [x] **Code:** `sfxPhase()`-Duplikat entfernt; `KAWAII.author` verdrahtet
