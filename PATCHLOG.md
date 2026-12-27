@@ -9,7 +9,36 @@
 
 ---
 
-## V2.9.2.11 — „Auf 11 gedreht" (27.12.2026, Aktuell)
+## V2.9.2.12 — „Die Blasen-Friedensordnung" (27.12.2026, Aktuell)
+
+**Status:** Lesbarkeits-Patch mit Release. User-Screenshot: zwei
+Gäste-Plauder-Blasen, die sich gegenseitig verdecken wie Zwei, die sich
+unterbrechen wollen — nur ohne Gegenrede. Diagnose: Blasen kannten kein
+Recht auf Platz; Texte waren 10px-Italic auf 13px-Zeilenhöhe; die
+Bestell-Blase presste „PREIS: 10 €" (16px) in eine 110px-Box.
+
+### Kollisionskartell beendet (nur Frontend)
+- Neue `claimBubble()`-Helfer-Funktion: pro Frame sammelt jede gezeichnete
+  Blase ihre Rectangle, kollidierende Blasen setzen sich übereinander
+  statt übereinander, und alle bleiben innerhalb der Leinwand. Der Kern
+  merkt nichts — `bubbleRects` ist reine Render-Flucht.
+- Alle drei Redner (Smalltalk, Reaktion, Bestellung) spielen mit.
+
+### Lesbarkeit
+- Smalltalk-Blase: 10px → 11px Italic, Zeilenhöhe 13 → 15, breiter (210),
+  mehr Padding, hellere Farbe.
+- Reaktions-Blase: Label 9 → 10px, Zeilenhöhe +1, Text weißer (0.95 → 0.98).
+- Bestell-Blase neu gebaut: Bowl oben zentriert, Preis und Brühen-Name
+  darunter zentriert, 108×72. Die alte Seite-an-Seite-Anordnung war
+  Geometrie-Protest.
+
+### Verifizierung
+Tests 275/275 · Sim 25/25 (Ø 6.8, Kern unberührt) · DOM-Vertrag OK ·
+Headless-Browser-Smoke ohne Konsolen-Fehler.
+
+---
+
+## V2.9.2.11 — „Auf 11 gedreht" (27.12.2026)
 
 **Status:** Reiner GFX-/Feel-Pass, nur Frontend — der Kern (sim, Balance,
 Determinismus) ist unangetastet. Auftrag des Users nach dem Schleifen-Test:

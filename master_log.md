@@ -113,7 +113,7 @@ Laufendes Protokoll: was gebaut, was verworfen, was noch offen.
     schreitet per echtem Spielzustand voran, Nudge nach 22 s, Reinfall nach
     erstem Wurf. Nur Frontend (liest den Kern, schreibt ihn nie), DE/EN live
     schaltbar. Tests 275, Sim 25/25 unverändert (Ø 6.8), DOM OK.
-22. **v2.9.2.11 (aktuell):** „Auf 11 gedreht" — Reiner GFX-/Feel-Pass
+22. **v2.9.2.11:** „Auf 11 gedreht" — Reiner GFX-/Feel-Pass
     (nur Frontend; Kern byte-identisch im Verhalten). Gäste bekommen
     Kostüm-Kits pro Persona (🎩 Kritiker, 🔮 Philosoph, 🎧 Schwätzer,
     🧢 Timide, 🥢 Heisshunger, 👒+📷 Tourist, 📰 Stammgast) plus lazy
@@ -125,6 +125,14 @@ Laufendes Protokoll: was gebaut, was verworfen, was noch offen.
     Fritteusen-Schild (FRITEUSE/FRYER, DE/EN), Ready-Blubbern, Schüssel-
     matte + Dampf, Koch-Topf. Tests 275, Sim 25/25 unverändert (Ø 6.8),
     DOM OK, Browser-Smoke (Headless): startet, rendert, null Fehler.
+23. **v2.9.2.12 (aktuell):** „Die Blasen-Friedensordnung" — Lesbarkeits-Patch
+    + Release. User-Screenshot zeigte überlappende Plauder-Blasen. Neu:
+    `claimBubble()` — pro Frame Reserve-Schema für alle guest bubbles
+    (Kollisions-Stacking + Canvas-Clamp), Smalltalk/Reaktion 11px + mehr
+    Zeilenhöhe, Bestell-Blase zentriert neu gebaut (108×72). Nur Frontend.
+    Tests 275, Sim 25/25 unverändert (Ø 6.8), DOM OK. Release-Paket
+    `releases/NUDELBAR-v2.9.2.12.zip` + SHA-256-Sidecar, Tag `v2.9.2.12`,
+    RELEASE-NOTES mit Witzen (Pflichtprogramm seit v2.9.2).
 
 ## Offene Fragen / nächste Schritte
 - [ ] **Visuelle QA im Browser** (Mensch): Titelbildschirm, Menü, Party, Aim-Linie,

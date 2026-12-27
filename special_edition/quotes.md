@@ -48,3 +48,9 @@
 
 > **"Jeder Gast traegt jetzt ein Kostuem. Der Philosoph mit der Kristallkugel zahlt aber weiterhin bar."**
 > — Wand, v2.9.2.11
+
+> **"Zwei Blaasen haben sich unterhalten. Jetzt tun sie es anstandslos. Unter einander."**
+> — Wand, v2.9.2.12
+
+> **"Die Bestell-Blase war Geometrie-Protest. Jetzt steht sie gerade und sagt ihren Preis."**
+> — Changelog, v2.9.2.12

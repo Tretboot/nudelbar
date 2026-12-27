@@ -1,4 +1,12 @@
-# NUDELBAR — Todo (Stand: v2.9.2.11)
+# NUDELBAR — Todo (Stand: v2.9.2.12)
+
+## v2.9.2.12 — „Die Blasen-Friedensordnung" (27.12.2026, erledigt)
+- [x] Blasen-Kollisionsvermeidung (`claimBubble`): Stacking statt Ueberlappen,
+      Canvas-Clamp, pro Frame zurueckgesetzt
+- [x] Lesbarkeit: Smalltalk/Reaktion groesser + luftiger, Bestell-Blase
+      zentriert neu gebaut
+- [x] Release: RELEASE-NOTES (mit Witzen), MANIFEST, Tag v2.9.2.12,
+      Zip + SHA-256-Sidecar
 
 ## v2.9.2.11 — „Auf 11 gedreht" (27.12.2026, erledigt)
 - [x] Gäste-Kits pro Persona (Hut/Hand/Attrappe/Aura) + lazy Hobby-Pins

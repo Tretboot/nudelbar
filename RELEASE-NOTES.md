@@ -1,5 +1,57 @@
 # NUDELBAR — Release Notes
 
+## v2.9.2.12 „Die Blasen-Friedensordnung" — 27.12.2026
+
+**Status:** Release-Paket (spielbar) · **Zustand:** 275/275 Unit-Tests ·
+25/25 Balance-Sim · DOM-Vertrag OK · MIT + Sonderklausel
+
+### Starten
+
+Entpacken → `index.html` doppelklicken. Kein Install, kein Server, kein npm,
+funktioniert offline. Jeder moderne Browser (Desktop oder Mobile).
+
+### Was in dieser Version drin ist
+
+**v2.9.2.12 — „Die Blasen-Friedensordnung" (aktuell)**
+- Sprechblasen verdecken sich nicht mehr gegenseitig: jede Blase reserviert
+  sich jetzt ihren Platz (Stacking + Rand-Clamp). Gäste unterbrechen sich
+  weiterhin — nur nicht mehr mit dem eigenen Gesicht.
+- Alles lesbarer: größere Schriften, mehr Zeilenhöhe, hellere Farben.
+- Die Bestell-Blase wurde zentriert neu gebaut. Der Preis steht jetzt in
+  der Blase und nicht mehr *neben* ihr.
+
+**v2.9.2.11 — „Auf 11 gedreht"**
+- Jeder Gast hat jetzt ein Kostüm (Kritiker 🎩, Philosoph 🔮, Tourist 📷,
+  Stammgast 📰 …) plus zufällige Hobby-Pins.
+- Die Bar wächst: Skyline im Fenster, Regen-Facetten, Lampions, Poster ab
+  Nacht 6, Zimmerpflanze ab Nacht 8 — und ab Nacht 10 die Katze. Sie
+  beaufsichtigt das Personal. Unbezahltdienst.
+
+**v2.9.2.10 — „Der Lehrling"**
+- Nacht 1 erklärt die Schleife endlich selbst (4 Schritte, echter Zustand).
+  Diagnose des echten Bugs: er war das Fehlen einer Erklärung.
+
+**v2.9.2.9 — „Der Quality Pass"**
+- Toter Autor-Pool im Endscreen verdrahtet, SFX verifiziert, Fritteuse
+  dampft sichtbar, Neon atmet.
+
+### Verifizieren (optional, braucht Node)
+
+```bash
+node tests.js           # → 275 passed, 0 failed
+node sim.js             # → Sieg-Rate 25/25
+node tools/dom-check.js # → DOM-Vertrag: OK
+```
+
+### Lizenz
+
+MIT + Sonderklausel (siehe `LICENSE`).
+
+> „Wir haben die Sprechblasen in Therapie geschickt. Sie verstehen sich
+> jetzt hervorragend — aus der Entfernung."
+
+---
+
 ## v2.9.2.8 „Die Speisekarte" — 12.10.2026
 
 **Status:** Release-Paket (spielbar) · **Zustand:** 272/272 Unit-Tests ·

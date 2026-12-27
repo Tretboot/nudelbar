@@ -1,5 +1,5 @@
 /* =============================================================================
-   NUDELBAR v2.9.2.11 — Frontend / Renderer / Input
+   NUDELBAR v2.9.2.12 — Frontend / Renderer / Input
    -----------------------------------------------------------------------------
    Canvas-2D-Rendering, DOM-Overlays (Start/Shop/Ende/Hilfe), Touch, Controller,
    Tooltips, SFX-Hooks. Keine DOM-Abhängigkeit im Kern — hier läuft nur Anzeige.
@@ -77,7 +77,7 @@
   var shopSkip = false;   // Spieler hat „Nächste Nacht“ gedrückt → Bürozeit lässt durch
   var chefEmoji = '😶', priceLevel = 'standard';
   var CHEF_EMOJIS = ['😶', '😁', '😎', '🤓', '🧐', '😋', '🥸', '👨‍🍳', '🧙‍♂️', '🤖', '👽', '🐱', '🐻', '🐸', '🐼', '🦊', '🐵', '🐨', '🐧', '🦄', '🐷', '🐯', '🦁', '🐹'];
-  // v2.9.2.11: Kostüm-Kits — jedes Gesicht bekommt sein Ensemble. Reine
+  // v2.9.2.12: Kostüm-Kits — jedes Gesicht bekommt sein Ensemble. Reine
   // Kosmetik; der Kern rechnet weiter — ohne Hüte und ohne Hobby-Pins.
   var PERSONA_KITS = {
     kritiker:     { hat: '🎩', hand: '📋' },          // notiert jeden Mangel
@@ -658,14 +658,14 @@
     // Fenster (Stadt + Mond)
     var wx = 120, wy = 20, ww = 460, wh = 90;
     c.fillStyle = '#050a16'; rr(c, wx, wy, ww, wh, 8); c.fill();
-    // Skyline (die stille Stadt im Fenster — v2.9.2.11)
+    // Skyline (die stille Stadt im Fenster — v2.9.2.12)
     for (var sb = 0; sb < 9; sb++) {
       var sbx = wx + 8 + sb * 50, sbh = 24 + ((sb * 37) % 40), sbw = 30 + ((sb * 17) % 14);
       c.fillStyle = 'rgba(10,18,38,0.9)'; c.fillRect(sbx, wy + wh - sbh, sbw, sbh);
       c.fillStyle = 'rgba(255,220,120,0.45)';
       for (var wnd = 0; wnd < 4; wnd++) { if ((sb * 7 + wnd * 3) % 4 !== 0) c.fillRect(sbx + 5 + (wnd % 2) * 13, wy + wh - sbh + 6 + Math.floor(wnd / 2) * 12 + (wnd % 2) * 5, 4, 5); }
     }
-    // Regen am Glas (nur bei Regen-Ereignis — v2.9.2.11)
+    // Regen am Glas (nur bei Regen-Ereignis — v2.9.2.12)
     if (game && game.event && game.event.type === 'rain') {
       c.strokeStyle = 'rgba(140,190,255,0.35)'; c.lineWidth = 1;
       for (var rd = 0; rd < 16; rd++) {
@@ -695,7 +695,7 @@
       c.fillText(name, 720, 70);
       c.shadowBlur = 0; c.restore();
     }
-    // v2.9.2.11: Stamm-Deko — die Bar wächst mit (Upgrade „Lampions & Deko" + Nacht)
+    // v2.9.2.12: Stamm-Deko — die Bar wächst mit (Upgrade „Lampions & Deko" + Nacht)
     var decoLvl = (game ? (game.upgrades.decor || 0) : 0) + (game && game.night >= 4 ? 1 : 0);
     if (decoLvl >= 1) {
       c.strokeStyle = 'rgba(255,176,32,0.3)'; c.lineWidth = 1;
@@ -728,7 +728,7 @@
     for (var fl = 0; fl < 6; fl++) { c.beginPath(); c.moveTo(0, 360 + fl * 45); c.lineTo(W, 360 + fl * 45); c.stroke(); }
     // Tür
     drawDoor(c);
-    // Theke (v2.9.2.11: Holz mit Ehrenreihe + Fußleiste)
+    // Theke (v2.9.2.12: Holz mit Ehrenreihe + Fußleiste)
     var wg = c.createLinearGradient(0, COUNTER_Y, 0, COUNTER_Y + 40);
     wg.addColorStop(0, '#1d2a44'); wg.addColorStop(0.15, '#131c30'); wg.addColorStop(1, '#0d1424');
     c.fillStyle = wg; rr(c, 150, COUNTER_Y, 760, 40, 8); c.fill();
@@ -840,7 +840,7 @@
     c.font = '30px serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText(g.persona.emoji, x, y - 24);
     c.textBaseline = 'alphabetic';
-    // v2.9.2.11: Kostüm — Hut, Hand-Item, Rucksack, Aura, Note (nur Kosmetik)
+    // v2.9.2.12: Kostüm — Hut, Hand-Item, Rucksack, Aura, Note (nur Kosmetik)
     var kit = PERSONA_KITS[g.persona.id];
     if (kit) {
       if (kit.hat) { c.font = '17px serif'; c.fillText(kit.hat, x - 2, y - 42 + Math.abs(walk) * 2); }
@@ -860,7 +860,7 @@
         c.globalAlpha = fade;
       }
     }
-    // v2.9.2.11: Hobby-Pin an der Schürze — jeder Gast hat ein Leben abseits der Brühe
+    // v2.9.2.12: Hobby-Pin an der Schürze — jeder Gast hat ein Leben abseits der Brühe
     if (g._pin == null) g._pin = Math.random() < 0.45 ? HOBBY_PINS[Math.floor(Math.random() * HOBBY_PINS.length)] : '';
     if (g._pin) { c.globalAlpha = fade * 0.9; c.font = '10px serif'; c.fillText(g._pin, x - 1, y + 11); c.globalAlpha = fade; }
     // v2.6: 🚪-Badge für Stayer (anklickbar)
@@ -938,43 +938,74 @@
   }
   function groupEmoji(id) { for (var i = 0; i < core.GROUPS.length; i++) if (core.GROUPS[i].id === id) return core.GROUPS[i].emoji; return '🚶'; }
 
+  /* ---- v2.9.2.12: Blasen-Kollisionsvermeidung — Sprechblasen stapeln sich nicht
+       mehr aufeinander, sondern setzen sich brav übereinander. Rein visual,
+       pro Frame gesammelt, der Kern merkt von nichts. ------------------------- */
+  var bubbleRects = [];
+  function claimBubble(w, h, x, y) {
+    // x = Mitte, y = UnterKante der Blase (Show ist der gewuenschte Platz)
+    var left = x - w / 2;
+    if (left < 6) left = 6;
+    if (left + w > W - 6) left = W - 6 - w;
+    var top = y - h, tries = 0;
+    while (tries < 4) {
+      var hit = false;
+      for (var i = 0; i < bubbleRects.length; i++) {
+        var r = bubbleRects[i];
+        if (left < r.x + r.w && left + w > r.x && top < r.y + r.h && top + h > r.y) { hit = true; break; }
+      }
+      if (!hit) break;
+      top -= h + 6; tries++;
+    }
+    if (top < 6) top = 6;
+    bubbleRects.push({ x: left, y: top, w: w, h: h });
+    return { cx: left + w / 2, by: top + h };
+  }
+
   function drawChatBubble(c, x, y, g) {
-    var txt = g.chat.text, maxW = 190;
+    var txt = g.chat.text, maxW = 210;
     c.save();
-    c.font = 'italic 10px monospace';
+    c.font = 'italic 11px monospace';
     var words = txt.split(' '), lines = [], cur = '';
     for (var i = 0; i < words.length; i++) {
       var test = cur ? cur + ' ' + words[i] : words[i];
-      if (c.measureText(test).width > maxW - 14 && cur) { lines.push(cur); cur = words[i]; } else cur = test;
+      if (c.measureText(test).width > maxW - 20 && cur) { lines.push(cur); cur = words[i]; } else cur = test;
     }
     if (cur) lines.push(cur);
     if (lines.length > 3) lines = lines.slice(0, 3);
-    var bw = Math.min(maxW, Math.max.apply(null, lines.map(function (l) { return c.measureText(l).width; })) + 16);
-    var bh = lines.length * 13 + 10;
+    var bw = Math.min(maxW, Math.max.apply(null, lines.map(function (l) { return c.measureText(l).width; })) + 20);
+    var bh = lines.length * 15 + 12;
+    var p = claimBubble(bw, bh, x, y);
+    var bx = p.cx - bw / 2, by = p.by - bh;
     c.globalAlpha = clamp01(Math.min(1, g.chat.t / 0.5));
-    c.fillStyle = 'rgba(20,10,34,0.92)'; rr(c, x - bw / 2, y - bh, bw, bh, 7); c.fill();
-    c.strokeStyle = 'rgba(139,92,246,0.7)'; c.lineWidth = 1; c.stroke();
-    c.beginPath(); c.moveTo(x - 4, y); c.lineTo(x, y + 6); c.lineTo(x + 4, y); c.fill();
-    c.font = 'italic 10px monospace'; c.fillStyle = 'rgba(220,200,255,0.95)';
-    for (var l = 0; l < lines.length; l++) c.fillText(lines[l], x - bw / 2 + 7, y - bh + 15 + l * 13);
+    c.fillStyle = 'rgba(22,12,40,0.95)'; rr(c, bx, by, bw, bh, 8); c.fill();
+    c.strokeStyle = 'rgba(139,92,246,0.75)'; c.lineWidth = 1; c.stroke();
+    c.beginPath(); c.moveTo(p.cx - 4, p.by); c.lineTo(p.cx, p.by + 6); c.lineTo(p.cx + 4, p.by); c.fill();
+    c.font = 'italic 11px monospace'; c.fillStyle = 'rgba(232,218,255,0.98)';
+    for (var l = 0; l < lines.length; l++) c.fillText(lines[l], bx + 9, by + 17 + l * 15);
     c.restore();
   }
 
   function drawOrderBubble(c, x, y, g) {
-    var w = 110, h = 64;
+    // v2.9.2.12: Umgebaut — Bowl oben, Preis darunter, alles zentriert.
+    // (Vorher: 16px-Text an x+6 in einer 110px-Box. Das ist Geometrie-Protest.)
+    var w = 108, h = 72;
+    var p = claimBubble(w, h, x, y);
+    var bx = p.cx - w / 2, by = p.by - h;
     c.save();
-    c.fillStyle = 'rgba(8,12,24,0.94)'; rr(c, x - w / 2, y, w, h, 8); c.fill();
+    c.fillStyle = 'rgba(8,12,24,0.95)'; rr(c, bx, by, w, h, 8); c.fill();
     c.strokeStyle = 'rgba(77,215,232,0.6)'; c.lineWidth = 1.5; c.stroke();
-    c.beginPath(); c.moveTo(x - 6, y + h); c.lineTo(x, y + h + 8); c.lineTo(x + 6, y + h); c.fillStyle = 'rgba(8,12,24,0.94)'; c.fill();
-    drawBowlMini(c, x - 28, y + 30, 17, g.order.broth, g.order.toppings, 1);
-    c.font = 'bold 16px monospace'; c.fillStyle = '#ffb020'; c.textAlign = 'left';
-    c.fillText('PREIS: ' + g.order.price + ' €', x + 6, y + 28);
-    c.font = '13px monospace'; c.fillStyle = 'rgba(111,139,150,0.9)';
-    c.fillText(core.brothOf(g.order.broth).name, x + 6, y + 46);
+    c.beginPath(); c.moveTo(p.cx - 6, p.by); c.lineTo(p.cx, p.by + 8); c.lineTo(p.cx + 6, p.by); c.fillStyle = 'rgba(8,12,24,0.95)'; c.fill();
+    drawBowlMini(c, p.cx, by + 22, 14, g.order.broth, g.order.toppings, 1);
+    c.textAlign = 'center';
+    c.font = 'bold 13px monospace'; c.fillStyle = '#ffb020';
+    c.fillText('PREIS: ' + g.order.price + ' €', p.cx, by + 50);
+    c.font = '10px monospace'; c.fillStyle = 'rgba(140,168,180,0.95)';
+    c.fillText(core.brothOf(g.order.broth).name, p.cx, by + 64);
     // Pulsierendes ?
     var q = 0.6 + 0.4 * Math.sin(T.time * 5);
-    c.fillStyle = 'rgba(77,215,232,' + q + ')'; c.font = 'bold 16px monospace'; c.textAlign = 'center';
-    c.fillText('❓', x + w / 2 - 12, y + 16);
+    c.fillStyle = 'rgba(77,215,232,' + q + ')'; c.font = 'bold 14px monospace';
+    c.fillText('❓', bx + w - 14, by + 16);
     c.restore();
   }
   function drawThinkBubble(c, x, y, g) {
@@ -1004,21 +1035,24 @@
     if (cur) lines.push(cur);
     if (lines.length > 4) lines = lines.slice(0, 4);
     var bw = Math.min(maxW, Math.max.apply(null, lines.map(function (l) { return c.measureText(l).width; })) + 20);
-    var bh = lines.length * 14 + 12;
+    var bh = lines.length * 15 + 16;
     var colr = angry ? '#ff3b5c' : (g.lingerLine ? '#ffb020' : (g.reaction === 'enthusiastic' || g.reaction === 'accidental' ? '#39ff88' : (g.reaction === 'positive' ? '#4dd7e8' : '#cfe8ef')));
     var hold = 1;
     if (g.stage === 'eating') hold = (core.CONFIG.EAT_TIME * (g.persona.eat || 1) - g.eatTimer) / 0.6;
     else if (g.stage === 'leaving') hold = g.leaveTimer / (g.angry ? core.CONFIG.LEAVE_TIME : core.CONFIG.HAPPY_LEAVE);
+    var p = claimBubble(bw, bh, x, y);
+    var bx = p.cx - bw / 2, by = p.by - bh;
     c.globalAlpha = clamp01(g.reaction ? Math.min(1, hold + 0.4) : 1);
-    c.fillStyle = 'rgba(8,12,24,0.95)'; rr(c, x - bw / 2, y - bh, bw, bh, 8); c.fill();
+    c.fillStyle = 'rgba(8,12,24,0.96)'; rr(c, bx, by, bw, bh, 8); c.fill();
     c.strokeStyle = colr; c.lineWidth = 1.5; c.stroke();
-    c.beginPath(); c.moveTo(x - 6, y); c.lineTo(x, y + 8); c.lineTo(x + 6, y); c.fill();
+    c.beginPath(); c.moveTo(p.cx - 6, p.by); c.lineTo(p.cx, p.by + 8); c.lineTo(p.cx + 6, p.by); c.fill();
     // Label
     var label = angry ? 'MURRKOPF' : (g.lingerLine ? 'BLEIBT SITZEN' : (g.reaction === 'enthusiastic' ? 'BEGEISTERT' : (g.reaction === 'positive' ? 'ZUFRIEDEN' : (g.reaction === 'accidental' ? 'ÜBERRASCHT' : 'VERHALTEN'))));
-    c.font = 'bold 9px monospace'; c.fillStyle = colr; c.textAlign = 'left';
-    c.fillText(label, x - bw / 2 + 8, y - bh + 13);
-    c.font = '11px monospace'; c.fillStyle = 'rgba(230,240,245,0.95)';
-    for (var l = 0; l < lines.length; l++) c.fillText(lines[l], x - bw / 2 + 8, y - bh + 28 + l * 14);
+    c.textAlign = 'left';
+    c.font = 'bold 10px monospace'; c.fillStyle = colr;
+    c.fillText(label, bx + 9, by + 14);
+    c.font = '11px monospace'; c.fillStyle = 'rgba(238,246,250,0.98)';
+    for (var l = 0; l < lines.length; l++) c.fillText(lines[l], bx + 9, by + 29 + l * 15);
     c.restore();
   }
 
@@ -1029,7 +1063,7 @@
       var b = core.BROTHS[i], pos = BROTH_POS[i], locked = b.unlock > game.night;
       var active = game.bowl.broth === b.id;
       c.save();
-      // v2.9.2.11: Zapfturm mit Schaufenster — man sieht, was fließt
+      // v2.9.2.12: Zapfturm mit Schaufenster — man sieht, was fließt
       c.fillStyle = locked ? '#20283a' : '#1a2740';
       rr(c, pos.x - 22, pos.y - 32, 44, 26, 6); c.fill();
       c.strokeStyle = locked ? '#2c3650' : 'rgba(77,215,232,0.35)'; c.lineWidth = 1.5;
@@ -1059,7 +1093,7 @@
       c.beginPath(); c.arc(tpos.x, tpos.y, tpos.r, 0, 7); c.fill();
       c.strokeStyle = out && !locked ? 'rgba(255,59,92,0.7)' : (game.bowl.toppings.indexOf(tp.id) >= 0 ? 'rgba(57,255,136,0.8)' : 'rgba(77,215,232,0.35)');
       c.lineWidth = 2; c.stroke();
-      // v2.9.2.11: Rand-Glanz — das Schälchen darf auch schimmern
+      // v2.9.2.12: Rand-Glanz — das Schälchen darf auch schimmern
       c.strokeStyle = 'rgba(255,255,255,0.10)'; c.lineWidth = 2;
       c.beginPath(); c.arc(tpos.x, tpos.y, tpos.r - 4, -2.4, -0.7); c.stroke();
       c.font = '22px serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
@@ -1074,13 +1108,13 @@
     }
     // Arbeitsschüssel
     c.save();
-    // v2.9.2.11: Matte unter der Schüssel — der Arbeitsplatz verdient eine Adresse
+    // v2.9.2.12: Matte unter der Schüssel — der Arbeitsplatz verdient eine Adresse
     c.fillStyle = 'rgba(77,215,232,0.06)'; c.beginPath(); c.ellipse(WORK_BOWL.x, WORK_BOWL.y + 16, WORK_BOWL.r + 14, (WORK_BOWL.r + 14) * 0.5, 0, 0, 7); c.fill();
     c.fillStyle = '#1a2233'; c.beginPath(); c.ellipse(WORK_BOWL.x, WORK_BOWL.y + 14, WORK_BOWL.r, WORK_BOWL.r * 0.5, 0, 0, 7); c.fill();
     var b = game.bowl.broth ? core.brothOf(game.bowl.broth) : null;
     c.fillStyle = b ? b.color : '#101826'; c.beginPath(); c.ellipse(WORK_BOWL.x, WORK_BOWL.y, WORK_BOWL.r - 6, (WORK_BOWL.r - 6) * 0.5, 0, 0, 7); c.fill();
     if (b) { c.strokeStyle = 'rgba(255,240,200,0.7)'; c.lineWidth = 2; c.beginPath(); for (var a = 0; a <= Math.PI * 2; a += 0.4) { var nx = WORK_BOWL.x + Math.cos(a) * (WORK_BOWL.r - 16); var ny = WORK_BOWL.y + Math.sin(a) * (WORK_BOWL.r - 16) * 0.5; a === 0 ? c.moveTo(nx, ny) : c.lineTo(nx, ny); } c.stroke(); }
-    // v2.9.2.11: Dampf — eine richtige Brühe dampft auch
+    // v2.9.2.12: Dampf — eine richtige Brühe dampft auch
     if (b) {
       for (var stm = 0; stm < 2; stm++) {
         var stx = WORK_BOWL.x - 12 + stm * 24;
@@ -1101,7 +1135,7 @@
     frg.addColorStop(0, '#1b2942'); frg.addColorStop(1, '#101828');
     c.fillStyle = frg; rr(c, FRYER.x - 38, FRYER.y - 20, 76, 52, 8); c.fill();
     c.strokeStyle = ready ? 'rgba(57,255,136,0.8)' : 'rgba(77,215,232,0.3)'; c.lineWidth = 2; c.stroke();
-    // v2.9.2.11: Schild über der Fritteuse — endlich ein Name
+    // v2.9.2.12: Schild über der Fritteuse — endlich ein Name
     c.font = 'bold 9px monospace'; c.textAlign = 'center'; c.fillStyle = 'rgba(255,176,32,0.8)';
     c.fillText(T_('game.fryerSign'), FRYER.x, FRYER.y - 27);
     if (ready && Math.random() < 0.2) particles.push({ x: FRYER.x + (Math.random() - 0.5) * 40, y: FRYER.y - 12, vx: 0, vy: -24, life: 0.5, max: 0.5, color: 'rgba(255,220,120,0.5)', size: 2, grav: -20 });
@@ -1119,7 +1153,7 @@
     c.font = '16px serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🚰', DISCARD.x, DISCARD.y); c.textBaseline = 'alphabetic';
     c.font = '9px monospace'; c.fillStyle = '#6f8b96'; c.fillText('X', DISCARD.x, DISCARD.y + 30);
     c.restore();
-    // v2.9.2.11: Koch-Topf — blubert seit Nacht 1 unaufgefordert mit
+    // v2.9.2.12: Koch-Topf — blubert seit Nacht 1 unaufgefordert mit
     var potX = CHEF_HOME.x + 46, potY = CHEF_HOME.y + 22;
     c.fillStyle = '#22304e'; rr(c, potX - 16, potY - 8, 32, 18, 4); c.fill();
     c.fillStyle = '#16233c'; rr(c, potX - 18, potY - 12, 36, 6, 3); c.fill();
@@ -1325,6 +1359,7 @@
     var guests = [];
     for (var g = 0; g < game.seats.length; g++) if (game.seats[g]) guests.push(game.seats[g]);
     guests.sort(function (a, b) { return (a._vy || 0) - (b._vy || 0); });
+    bubbleRects.length = 0; // v2.9.2.12: Blasen-Kollisionskartell jedes Frame von vorn
     for (var k = 0; k < guests.length; k++) drawGuest(c, guests[k]);
     // Chef-Gedanken-Blase
     if (chefThoughtText && chefThoughtAlpha > 0) {

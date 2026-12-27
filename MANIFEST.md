@@ -1,9 +1,10 @@
 # NUDELBAR v2.9.2 — Übergabe-Manifest
 
 **Paket:** `nudelbar_v2.9.2.zip` (historisch) — aktuelles Release:
-`releases/NUDELBAR-v2.9.2.8.zip` (12.10.2026)
-**Zustand:** 272/272 Tests (v2.9.2.8) · 25/25 Balance-Sim · DOM-Vertrag grün · MIT-lizenziert
-**Verpackt am:** 12.10.2026 (v2.9.2.8) / 11.10.2026 (v2.9.2.4) von einem externen Prüfer (KI-Modell)
+`releases/NUDELBAR-v2.9.2.12.zip` (27.12.2026)
+**Zustand:** 275/275 Tests (v2.9.2.12) · 25/25 Balance-Sim · DOM-Vertrag grün · MIT-lizenziert
+**Verpackt am:** 27.12.2026 (v2.9.2.12, Qwen4 35B A3B FP8) / 12.10.2026 (v2.9.2.8) /
+11.10.2026 (v2.9.2.4) von einem externen Prüfer (KI-Modell)
 **Für:** ein neu geordnetes Team — Menschen, andere Agenten, das nächste Modell.
 
 > Lies zuerst: **README.md** (was ist das), **POSTMORTEM.md** (wie der Zustand
@@ -24,7 +25,7 @@ nudelbar/
 │   │                     steht in special_edition/tech-paper.md).
 │   ├── audio.js          WebAudio: iMUSE 3 Stems, 5 Titel-Tracks, 16 SFX (alle verdrahtet). Alles synthetisch.
 │   └── intro.js          Anime-Intro (3 Szenen), UMD, kein Zugriff auf core-State.
-├── tests.js              236 Unit-Tests (Kern) — `node tests.js`
+├── tests.js              275 Unit-Tests (Kern) — `node tests.js`
 ├── sim.js                Balance-Simulator, 25 Seeds — `node sim.js`
 ├── tools/
 │   └── dom-check.js      DOM-Vertrag: jede $('id') in app.js MUSS im index.html sein
