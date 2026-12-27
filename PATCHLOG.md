@@ -9,7 +9,54 @@
 
 ---
 
-## V2.9.2.10 — „Der Lehrling" (27.12.2026, Aktuell)
+## V2.9.2.11 — „Auf 11 gedreht" (27.12.2026, Aktuell)
+
+**Status:** Reiner GFX-/Feel-Pass, nur Frontend — der Kern (sim, Balance,
+Determinismus) ist unangetastet. Auftrag des Users nach dem Schleifen-Test:
+„dem gleichen Stil wie vorher, aber auf 11 gedreht … mehr lustige Emoji-
+Männchen, mehr Gäste aus verschiedenen Emojis, Level und Maschinen hübscher,
+damit es etwas mehr Sinn ergibt." Gemacht von **Qwen4 35B A3B FP8** (Kette:
+Sonett/Mammut/Commander/Haiku → Prüfer → Einzel-Entwickler → Qwen4).
+
+### Gäste: Kostüm-Kits + Hobby-Pins
+- Jede Persona bekommt ein Kit aus `PERSONA_KITS`: Kritiker 🎩+📋,
+  Philosoph 🔮+✨-Aura, Schwätzer 🎧+♪-Note (steigt beim Quatschen auf),
+  Timide 🧢+🫣, Heisshunger 🥢, Tourist 👒+📷+🎒, Stammgast 📰.
+- Lazy vergebene Hobby-Pins (🎮 📚 🧶 🎸 🪴 🎣 ♟️ 🎨 🥨 🧲) — rein
+  kosmetisch, `Math.random()` ist hier wie immer erlaubt (Sim sieht Gäste
+  nicht; Determinismus bleibt).
+
+### Raum: die Bar wächst mit
+- **Skyline im Fenster**: stille Stadt, deterministisch per Index,
+  Fensterlichter an.
+- **Regen-Facetten** am Glas, sobald das Regen-Event läuft (bisher: nur
+  Sound + Text — jetzt sieht man es auch).
+- **Lampions** über der Theke ab Deko-Upgrade-Stufe 1 (das Upgrade hatte
+  visuell noch nie etwas zu zeigen).
+- **RAMEN = LEBEN-Poster** ab Nacht 6 (gerahmt. Niemand hat es aufgehängt).
+- **Zimmerpflanze** ab Nacht 8 — hat schon mehr überlebt als du.
+- **Die Katze** ab Nacht 10. Zahlt keinen Vertrag, beaufsichtigt trotzdem.
+- Theke: flaches Blau → Holz-Verlauf mit Ehrenreihe + Fußleiste.
+
+### Küche & Maschinen
+- Suppen-Zapfhähne wurden zu **Zapftürmen mit Schaufenster** — man sieht,
+  was fließt; Auslass und aktiver Rahmen mitgezogen.
+- **Fritteusen-Schild** („FRITEUSE"/„FRYER", DE/EN via I18N) — die einzige
+  Maschine mit endgültig geklärtem Namen (im Sinne von: endlich einer).
+- Ready-Blubbern der Fritteuse, solange sie bereitsteht (beim Brutzeln
+  dampft sie seit v2.9.2.9 — jetzt kennt man den Unterschied).
+- Arbeitsschüssel bekommt Matte + 2 Dampf-Wisps; Koch-Topf neben
+  `CHEF_HOME` blubert seit Nacht 1 unaufgefordert mit.
+
+### Verifizierung
+Tests 275/275 · Sim-Bot 25/25 (Ø 6.8 Nächte — identisch, Kern unberührt) ·
+DOM-Vertrag OK · Browser-Smoke (Headless): startet, rendert, null Konsolen-
+fehler. Version-Header in `index.html`, `core.js`, `audio.js`, `tests.js`
+auf v2.9.2.11.
+
+---
+
+## V2.9.2.10 — „Der Lehrling" (27.12.2026)
 
 **Status:** Klarheits-Patch. Ein Tester spielte Nacht 1 und meldete:
 „Ich glaub das Spiel ist jetzt auch Kaputt, wür müssen ja irgendwie erstmal

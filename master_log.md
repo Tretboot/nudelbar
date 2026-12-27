@@ -105,7 +105,7 @@ Laufendes Protokoll: was gebaut, was verworfen, was noch offen.
     (`.neon-name`) + `prefers-reduced-motion`. Doku: Studio-Besetzung
     entschieden (LORE.md: zwei Erzähl-Ebenen, v3.0 entblockt), README-Header,
     zwei Wand-Zitate. Tests 59 (275 gesamt), Sim 25/25 unverändert (Ø 6.8).
-21. **v2.9.2.10 (aktuell):** „Der Lehrling" — Klarheits-Patch. Echter
+21. **v2.9.2.10:** „Der Lehrling" — Klarheits-Patch. Echter
     Browser-Playtest (Headless, `file://` + `http://`) bewies: Das Spiel ist
     nicht kaputt (Servieren funktioniert, 404 nur favicon) — Nacht 1 hatte
     nur keine sichtbare Anleitung („Schlüssel nehmen und füllen" war
@@ -113,6 +113,18 @@ Laufendes Protokoll: was gebaut, was verworfen, was noch offen.
     schreitet per echtem Spielzustand voran, Nudge nach 22 s, Reinfall nach
     erstem Wurf. Nur Frontend (liest den Kern, schreibt ihn nie), DE/EN live
     schaltbar. Tests 275, Sim 25/25 unverändert (Ø 6.8), DOM OK.
+22. **v2.9.2.11 (aktuell):** „Auf 11 gedreht" — Reiner GFX-/Feel-Pass
+    (nur Frontend; Kern byte-identisch im Verhalten). Gäste bekommen
+    Kostüm-Kits pro Persona (🎩 Kritiker, 🔮 Philosoph, 🎧 Schwätzer,
+    🧢 Timide, 🥢 Heisshunger, 👒+📷 Tourist, 📰 Stammgast) plus lazy
+    vergebene Hobby-Pins (🎮 📚 🧶 🎸 🪴 🎣 ♟️ 🎨 🥨 🧲). Raum:
+    Skyline im Fenster, Regen-Facetten bei Regen-Event, Lampions ab
+    Deko-Level 1, RAMEN = LEBEN-Poster ab Nacht 6, Zimmerpflanze ab
+    Nacht 8, die Katze ab Nacht 10 (zahlt keinen Vertrag). Theke: Holz-
+    Verlauf + Ehrenreihe + Fußleiste. Küche: Zapftürme mit Schaufenster,
+    Fritteusen-Schild (FRITEUSE/FRYER, DE/EN), Ready-Blubbern, Schüssel-
+    matte + Dampf, Koch-Topf. Tests 275, Sim 25/25 unverändert (Ø 6.8),
+    DOM OK, Browser-Smoke (Headless): startet, rendert, null Fehler.
 
 ## Offene Fragen / nächste Schritte
 - [ ] **Visuelle QA im Browser** (Mensch): Titelbildschirm, Menü, Party, Aim-Linie,

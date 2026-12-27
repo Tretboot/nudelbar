@@ -1,4 +1,13 @@
-# NUDELBAR — Todo (Stand: v2.9.2.10)
+# NUDELBAR — Todo (Stand: v2.9.2.11)
+
+## v2.9.2.11 — „Auf 11 gedreht" (27.12.2026, erledigt)
+- [x] Gäste-Kits pro Persona (Hut/Hand/Attrappe/Aura) + lazy Hobby-Pins
+- [x] Raum: Skyline + Regen im Fenster, Lampions (Deko-Upgrade), Poster ab
+      Nacht 6, Pflanze ab Nacht 8, Katze ab Nacht 10; Theke in Holz (Verlauf,
+      Ehrenreihe, Fußleiste)
+- [x] Küche: Zapftürme mit Schaufenster, Fritteusen-Schild (DE/EN), Ready-
+      Blubbern, Schüsselmatte + Dampf, Koch-Topf
+- [x] Nur Frontend: Kern unverändert, Sim 25/25 (Ø 6.8), Tests 275, DOM OK
 
 ## Übernahme 12.10.2026 (neuer Entwickler)
 - [x] **Git-Repo initialisiert** + erster Commit (`3372646`, Branch `main`, 23 Dateien)

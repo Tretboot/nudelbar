@@ -1,6 +1,6 @@
 # NUDELBAR 🍜
 
-**Stand: v2.9.2.10** („Der Lehrling", 27.12.2026) · 272+ Tests · Sim-Bot 25/25 ·
+**Stand: v2.9.2.11** („Auf 11 gedreht", 27.12.2026) · 272+ Tests · Sim-Bot 25/25 ·
 DOM-Vertrag grün
 
 Ein kleines, deterministisches Ramen-Bar-Spiel im Neon-CRT-Stil: Bestellungen

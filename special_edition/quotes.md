@@ -42,3 +42,9 @@
 
 > **"Vier Saetze reichen heutzutage als Tutorial. Der Lehrling braucht keinen Manual-Mensch mehr."**
 > — Changelog, v2.9.2.10
+
+> **"Wir haben den Regler auf 11 gedreht. Die Katze sitzt jetzt an der Theke. Sie war schon immer da."**
+> — Wand, v2.9.2.11
+
+> **"Jeder Gast traegt jetzt ein Kostuem. Der Philosoph mit der Kristallkugel zahlt aber weiterhin bar."**
+> — Wand, v2.9.2.11

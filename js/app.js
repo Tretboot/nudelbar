@@ -1,5 +1,5 @@
 /* =============================================================================
-   NUDELBAR v2.9.2.10 — Frontend / Renderer / Input
+   NUDELBAR v2.9.2.11 — Frontend / Renderer / Input
    -----------------------------------------------------------------------------
    Canvas-2D-Rendering, DOM-Overlays (Start/Shop/Ende/Hilfe), Touch, Controller,
    Tooltips, SFX-Hooks. Keine DOM-Abhängigkeit im Kern — hier läuft nur Anzeige.
@@ -77,6 +77,18 @@
   var shopSkip = false;   // Spieler hat „Nächste Nacht“ gedrückt → Bürozeit lässt durch
   var chefEmoji = '😶', priceLevel = 'standard';
   var CHEF_EMOJIS = ['😶', '😁', '😎', '🤓', '🧐', '😋', '🥸', '👨‍🍳', '🧙‍♂️', '🤖', '👽', '🐱', '🐻', '🐸', '🐼', '🦊', '🐵', '🐨', '🐧', '🦄', '🐷', '🐯', '🦁', '🐹'];
+  // v2.9.2.11: Kostüm-Kits — jedes Gesicht bekommt sein Ensemble. Reine
+  // Kosmetik; der Kern rechnet weiter — ohne Hüte und ohne Hobby-Pins.
+  var PERSONA_KITS = {
+    kritiker:     { hat: '🎩', hand: '📋' },          // notiert jeden Mangel
+    philosoph:    { hand: '🔮', aura: '✨' },          // kontempliert die Brühe
+    schwatzer:    { hat: '🎧', note: '♪' },            // hat immer einen Beat
+    timide:       { hat: '🧢', hand: '🫣' },           // schaut trotzdem zu
+    heisshunger:  { hand: '🥢' },                      // Stäbchen schon geladen
+    tourist:      { hat: '👒', hand: '📷', pack: '🎒' }, // dokumentiert alles
+    regelmassige: { hand: '📰' }                       // kennt die Stamm-Tische
+  };
+  var HOBBY_PINS = ['🎮', '📚', '🧶', '🎸', '🪴', '🎣', '♟️', '🎨', '🥨', '🧲'];
   var hits = [];            // Klick-/Focus-Zonen (pro Frame neu)
   var focusIdx = -1;        // Controller-Fokus
   var hoverZone = null;
@@ -646,6 +658,21 @@
     // Fenster (Stadt + Mond)
     var wx = 120, wy = 20, ww = 460, wh = 90;
     c.fillStyle = '#050a16'; rr(c, wx, wy, ww, wh, 8); c.fill();
+    // Skyline (die stille Stadt im Fenster — v2.9.2.11)
+    for (var sb = 0; sb < 9; sb++) {
+      var sbx = wx + 8 + sb * 50, sbh = 24 + ((sb * 37) % 40), sbw = 30 + ((sb * 17) % 14);
+      c.fillStyle = 'rgba(10,18,38,0.9)'; c.fillRect(sbx, wy + wh - sbh, sbw, sbh);
+      c.fillStyle = 'rgba(255,220,120,0.45)';
+      for (var wnd = 0; wnd < 4; wnd++) { if ((sb * 7 + wnd * 3) % 4 !== 0) c.fillRect(sbx + 5 + (wnd % 2) * 13, wy + wh - sbh + 6 + Math.floor(wnd / 2) * 12 + (wnd % 2) * 5, 4, 5); }
+    }
+    // Regen am Glas (nur bei Regen-Ereignis — v2.9.2.11)
+    if (game && game.event && game.event.type === 'rain') {
+      c.strokeStyle = 'rgba(140,190,255,0.35)'; c.lineWidth = 1;
+      for (var rd = 0; rd < 16; rd++) {
+        var rx = wx + ((rd * 61 + T.time * 160) % (ww - 10)), ry = wy + ((rd * 23 + T.time * 260) % (wh - 12));
+        c.beginPath(); c.moveTo(rx, ry); c.lineTo(rx - 3, ry + 8); c.stroke();
+      }
+    }
     c.strokeStyle = 'rgba(77,215,232,0.3)'; c.lineWidth = 2; c.stroke();
     // Sterne/Lichter (deterministisch per Index)
     for (var i = 0; i < 26; i++) {
@@ -668,6 +695,24 @@
       c.fillText(name, 720, 70);
       c.shadowBlur = 0; c.restore();
     }
+    // v2.9.2.11: Stamm-Deko — die Bar wächst mit (Upgrade „Lampions & Deko" + Nacht)
+    var decoLvl = (game ? (game.upgrades.decor || 0) : 0) + (game && game.night >= 4 ? 1 : 0);
+    if (decoLvl >= 1) {
+      c.strokeStyle = 'rgba(255,176,32,0.3)'; c.lineWidth = 1;
+      c.beginPath(); c.moveTo(60, 14); c.quadraticCurveTo(480, 36, 900, 14); c.stroke();
+      for (var ln = 0; ln < 7; ln++) {
+        var lnx = 100 + ln * 125, lny = 20 + Math.sin(ln * 1.7) * 7 + Math.sin(T.time * 1.2 + ln) * 2;
+        c.font = '15px serif'; c.textAlign = 'center';
+        c.fillText('🏮', lnx, lny + 14);
+      }
+    }
+    if (game && game.night >= 6) {
+      // Ramen-Poster (gerahmt, sehr seriös, niemand hat es aufgehängt)
+      c.fillStyle = '#101a30'; rr(c, 620, 108, 64, 78, 4); c.fill();
+      c.strokeStyle = 'rgba(255,176,32,0.45)'; c.lineWidth = 2; c.stroke();
+      c.font = '28px serif'; c.textAlign = 'center'; c.fillText('🍜', 652, 154);
+      c.font = 'bold 8px monospace'; c.fillStyle = 'rgba(207,232,239,0.75)'; c.fillText('RAMEN = LEBEN', 652, 176);
+    }
     // Festival-Lichterkette
     if (game && game.event && game.event.type === 'festival') {
       for (var f = 0; f < 20; f++) {
@@ -683,9 +728,23 @@
     for (var fl = 0; fl < 6; fl++) { c.beginPath(); c.moveTo(0, 360 + fl * 45); c.lineTo(W, 360 + fl * 45); c.stroke(); }
     // Tür
     drawDoor(c);
-    // Theke
-    c.fillStyle = '#131c30'; rr(c, 150, COUNTER_Y, 760, 40, 8); c.fill();
+    // Theke (v2.9.2.11: Holz mit Ehrenreihe + Fußleiste)
+    var wg = c.createLinearGradient(0, COUNTER_Y, 0, COUNTER_Y + 40);
+    wg.addColorStop(0, '#1d2a44'); wg.addColorStop(0.15, '#131c30'); wg.addColorStop(1, '#0d1424');
+    c.fillStyle = wg; rr(c, 150, COUNTER_Y, 760, 40, 8); c.fill();
     c.fillStyle = 'rgba(77,215,232,0.25)'; c.fillRect(150, COUNTER_Y, 760, 4);
+    c.strokeStyle = 'rgba(77,215,232,0.08)';
+    for (var pk = 0; pk < 7; pk++) { c.beginPath(); c.moveTo(190 + pk * 100, COUNTER_Y + 8); c.lineTo(190 + pk * 100, COUNTER_Y + 36); c.stroke(); }
+    c.strokeStyle = 'rgba(255,176,32,0.16)'; c.beginPath(); c.moveTo(160, COUNTER_Y + 52); c.lineTo(900, COUNTER_Y + 52); c.stroke();
+    if (game && game.night >= 8) {
+      // Zimmerpflanze — hat schon mehr überlebt als du
+      c.font = '24px serif'; c.textAlign = 'center'; c.fillText('🪴', 168, COUNTER_Y - 6);
+    }
+    if (game && game.night >= 10) {
+      // Die Katze. Zahlt keinen Vertrag, beaufsichtigt trotzdem.
+      c.font = '18px serif'; c.textAlign = 'center'; c.fillText('🐈', 878, COUNTER_Y - 2);
+      c.globalAlpha = 0.5 + 0.3 * Math.sin(T.time * 2); c.font = '11px serif'; c.fillText('💤', 890, COUNTER_Y - 18); c.globalAlpha = 1;
+    }
     // Küchen-Abtrennung
     c.strokeStyle = 'rgba(77,215,232,0.18)'; c.lineWidth = 2;
     c.beginPath(); c.moveTo(40, KITCHEN_TOP); c.lineTo(W - 40, KITCHEN_TOP); c.stroke();
@@ -781,6 +840,29 @@
     c.font = '30px serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
     c.fillText(g.persona.emoji, x, y - 24);
     c.textBaseline = 'alphabetic';
+    // v2.9.2.11: Kostüm — Hut, Hand-Item, Rucksack, Aura, Note (nur Kosmetik)
+    var kit = PERSONA_KITS[g.persona.id];
+    if (kit) {
+      if (kit.hat) { c.font = '17px serif'; c.fillText(kit.hat, x - 2, y - 42 + Math.abs(walk) * 2); }
+      if (kit.pack) { c.globalAlpha = fade * 0.9; c.font = '13px serif'; c.fillText(kit.pack, x - 17, y + 8); c.globalAlpha = fade; }
+      if (kit.hand && g.stage !== 'typing') { c.font = '13px serif'; c.fillText(kit.hand, x + 17, y + 12 + Math.sin(t * 4 + g.seat) * 1.5); }
+      if (kit.aura) {
+        for (var ai = 0; ai < 3; ai++) {
+          var aa = T.time * 1.6 + ai * 2.1;
+          c.globalAlpha = fade * (0.35 + 0.3 * Math.abs(Math.sin(aa * 2)));
+          c.font = '10px serif'; c.fillText(kit.aura, x + Math.cos(aa) * 24, y - 26 + Math.sin(aa) * 16);
+        }
+        c.globalAlpha = fade;
+      }
+      if (kit.note && ((g.chat && g.chat.t > 0) || g.line) && Math.sin(t * 3 + g.seat) > 0.2) {
+        c.globalAlpha = fade * 0.8; c.font = '13px serif';
+        c.fillText(kit.note, x + 22, y - 30 - ((t * 20 + g.seat * 7) % 18));
+        c.globalAlpha = fade;
+      }
+    }
+    // v2.9.2.11: Hobby-Pin an der Schürze — jeder Gast hat ein Leben abseits der Brühe
+    if (g._pin == null) g._pin = Math.random() < 0.45 ? HOBBY_PINS[Math.floor(Math.random() * HOBBY_PINS.length)] : '';
+    if (g._pin) { c.globalAlpha = fade * 0.9; c.font = '10px serif'; c.fillText(g._pin, x - 1, y + 11); c.globalAlpha = fade; }
     // v2.6: 🚪-Badge für Stayer (anklickbar)
     if (g.stayer) {
       c.font = '15px serif'; c.globalAlpha = fade * (0.6 + 0.4 * Math.sin(T.time * 4));
@@ -947,15 +1029,20 @@
       var b = core.BROTHS[i], pos = BROTH_POS[i], locked = b.unlock > game.night;
       var active = game.bowl.broth === b.id;
       c.save();
-      // Pipe
+      // v2.9.2.11: Zapfturm mit Schaufenster — man sieht, was fließt
       c.fillStyle = locked ? '#20283a' : '#1a2740';
-      rr(c, pos.x - 20, pos.y - 30, 40, 24, 4); c.fill();
+      rr(c, pos.x - 22, pos.y - 32, 44, 26, 6); c.fill();
+      c.strokeStyle = locked ? '#2c3650' : 'rgba(77,215,232,0.35)'; c.lineWidth = 1.5;
+      rr(c, pos.x - 22, pos.y - 32, 44, 26, 6); c.stroke();
       c.fillStyle = locked ? '#333c50' : b.color;
-      rr(c, pos.x - 26, pos.y - 8, 52, 16, 6); c.fill();
+      rr(c, pos.x - 15, pos.y - 27, 30, 16, 4); c.fill();
+      if (!locked) { c.fillStyle = 'rgba(255,255,255,0.22)'; rr(c, pos.x - 15, pos.y - 27, 30, 5, 3); c.fill(); }
+      // Auslass
+      c.fillStyle = locked ? '#2c3650' : '#22304e'; c.fillRect(pos.x - 5, pos.y - 6, 10, 12);
       // Hebel
       c.fillStyle = '#8899aa'; c.fillRect(pos.x - 3, pos.y + 8, 6, 14);
       c.beginPath(); c.arc(pos.x, pos.y + 24, 6, 0, 7); c.fill();
-      if (active && !locked) { c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 2; rr(c, pos.x - 26, pos.y - 8, 52, 16, 6); c.stroke(); }
+      if (active && !locked) { c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 2; rr(c, pos.x - 22, pos.y - 32, 44, 26, 6); c.stroke(); }
       // Gießpartikel
       if (active && !locked && Math.random() < 0.6) particles.push({ x: pos.x, y: pos.y + 28, vx: (WORK_BOWL.x - pos.x) * 0.01, vy: 120, life: 0.4, max: 0.4, color: b.color, size: 2, grav: 300 });
       c.font = '11px monospace'; c.textAlign = 'center'; c.fillStyle = locked ? '#44506a' : '#cfe8ef';
@@ -972,6 +1059,9 @@
       c.beginPath(); c.arc(tpos.x, tpos.y, tpos.r, 0, 7); c.fill();
       c.strokeStyle = out && !locked ? 'rgba(255,59,92,0.7)' : (game.bowl.toppings.indexOf(tp.id) >= 0 ? 'rgba(57,255,136,0.8)' : 'rgba(77,215,232,0.35)');
       c.lineWidth = 2; c.stroke();
+      // v2.9.2.11: Rand-Glanz — das Schälchen darf auch schimmern
+      c.strokeStyle = 'rgba(255,255,255,0.10)'; c.lineWidth = 2;
+      c.beginPath(); c.arc(tpos.x, tpos.y, tpos.r - 4, -2.4, -0.7); c.stroke();
       c.font = '22px serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
       c.globalAlpha = locked ? 0.4 : 1;
       c.fillText(tp.emoji, tpos.x, tpos.y - 2);
@@ -984,10 +1074,22 @@
     }
     // Arbeitsschüssel
     c.save();
+    // v2.9.2.11: Matte unter der Schüssel — der Arbeitsplatz verdient eine Adresse
+    c.fillStyle = 'rgba(77,215,232,0.06)'; c.beginPath(); c.ellipse(WORK_BOWL.x, WORK_BOWL.y + 16, WORK_BOWL.r + 14, (WORK_BOWL.r + 14) * 0.5, 0, 0, 7); c.fill();
     c.fillStyle = '#1a2233'; c.beginPath(); c.ellipse(WORK_BOWL.x, WORK_BOWL.y + 14, WORK_BOWL.r, WORK_BOWL.r * 0.5, 0, 0, 7); c.fill();
     var b = game.bowl.broth ? core.brothOf(game.bowl.broth) : null;
     c.fillStyle = b ? b.color : '#101826'; c.beginPath(); c.ellipse(WORK_BOWL.x, WORK_BOWL.y, WORK_BOWL.r - 6, (WORK_BOWL.r - 6) * 0.5, 0, 0, 7); c.fill();
     if (b) { c.strokeStyle = 'rgba(255,240,200,0.7)'; c.lineWidth = 2; c.beginPath(); for (var a = 0; a <= Math.PI * 2; a += 0.4) { var nx = WORK_BOWL.x + Math.cos(a) * (WORK_BOWL.r - 16); var ny = WORK_BOWL.y + Math.sin(a) * (WORK_BOWL.r - 16) * 0.5; a === 0 ? c.moveTo(nx, ny) : c.lineTo(nx, ny); } c.stroke(); }
+    // v2.9.2.11: Dampf — eine richtige Brühe dampft auch
+    if (b) {
+      for (var stm = 0; stm < 2; stm++) {
+        var stx = WORK_BOWL.x - 12 + stm * 24;
+        c.strokeStyle = 'rgba(255,255,255,' + (0.10 + 0.08 * Math.sin(T.time * 2 + stm * 2)) + ')'; c.lineWidth = 2;
+        c.beginPath(); c.moveTo(stx, WORK_BOWL.y - 12);
+        c.quadraticCurveTo(stx + Math.sin(T.time * 1.5 + stm) * 6, WORK_BOWL.y - 26, stx, WORK_BOWL.y - 38);
+        c.stroke();
+      }
+    }
     game.bowl.toppings.forEach(function (tp, i) { var t = core.toppingOf(tp); if (t) { c.font = '20px serif'; c.textAlign = 'center'; c.fillText(t.emoji, WORK_BOWL.x - 20 + i * 20, WORK_BOWL.y - 6); } });
     c.font = 'bold 12px monospace'; c.fillStyle = '#6f8b96'; c.textAlign = 'center';
     c.fillText(T_('game.serve') + ' ⏎', WORK_BOWL.x, WORK_BOWL.y + 44);
@@ -995,8 +1097,14 @@
     // Fritteuse
     c.save();
     var ready = game.fryCooldown <= 0;
-    c.fillStyle = '#141d30'; rr(c, FRYER.x - 38, FRYER.y - 20, 76, 52, 8); c.fill();
+    var frg = c.createLinearGradient(0, FRYER.y - 20, 0, FRYER.y + 32);
+    frg.addColorStop(0, '#1b2942'); frg.addColorStop(1, '#101828');
+    c.fillStyle = frg; rr(c, FRYER.x - 38, FRYER.y - 20, 76, 52, 8); c.fill();
     c.strokeStyle = ready ? 'rgba(57,255,136,0.8)' : 'rgba(77,215,232,0.3)'; c.lineWidth = 2; c.stroke();
+    // v2.9.2.11: Schild über der Fritteuse — endlich ein Name
+    c.font = 'bold 9px monospace'; c.textAlign = 'center'; c.fillStyle = 'rgba(255,176,32,0.8)';
+    c.fillText(T_('game.fryerSign'), FRYER.x, FRYER.y - 27);
+    if (ready && Math.random() < 0.2) particles.push({ x: FRYER.x + (Math.random() - 0.5) * 40, y: FRYER.y - 12, vx: 0, vy: -24, life: 0.5, max: 0.5, color: 'rgba(255,220,120,0.5)', size: 2, grav: -20 });
     // Öl
     c.fillStyle = 'rgba(255,176,32,0.5)'; rr(c, FRYER.x - 30, FRYER.y - 10, 60, 26, 4); c.fill();
     if (game.fryFlash > 0) { c.fillStyle = 'rgba(255,220,120,' + game.fryFlash + ')'; rr(c, FRYER.x - 30, FRYER.y - 10, 60, 26, 4); c.fill(); }
@@ -1011,6 +1119,17 @@
     c.font = '16px serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('🚰', DISCARD.x, DISCARD.y); c.textBaseline = 'alphabetic';
     c.font = '9px monospace'; c.fillStyle = '#6f8b96'; c.fillText('X', DISCARD.x, DISCARD.y + 30);
     c.restore();
+    // v2.9.2.11: Koch-Topf — blubert seit Nacht 1 unaufgefordert mit
+    var potX = CHEF_HOME.x + 46, potY = CHEF_HOME.y + 22;
+    c.fillStyle = '#22304e'; rr(c, potX - 16, potY - 8, 32, 18, 4); c.fill();
+    c.fillStyle = '#16233c'; rr(c, potX - 18, potY - 12, 36, 6, 3); c.fill();
+    for (var pst = 0; pst < 2; pst++) {
+      var ptx = potX - 6 + pst * 12;
+      c.strokeStyle = 'rgba(255,255,255,' + (0.08 + 0.06 * Math.sin(T.time * 2.2 + pst * 2.4)) + ')'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(ptx, potY - 14);
+      c.quadraticCurveTo(ptx + Math.sin(T.time * 1.8 + pst) * 5, potY - 26, ptx, potY - 36);
+      c.stroke();
+    }
     drawChef(c);
   }
   function drawChef(c) {
@@ -1424,7 +1543,7 @@
     de: {
       hud: { night: "Nacht", time: "Uhr", currency: "€", rep: "Reputation", goal: "€-Ziel" },
       shop: { stock: "Vorrat", upgrades: "Upgrades", price: "Preisniveau", nextNight: "Nächste Nacht", kitchen: "Küche — Nudelbar" },
-      game: { ready: "BEREIT", serve: "SERVIEREN", entrance: "EINGANG", menu: "SPEISEKARTE", pause: "PAUSE", pauseHint: "P zum Fortsetzen · ? Hilfe", dialogTitle: "Gast fragt", dialogHint: "Klick = Antwort · 12 s, sonst neutral · Gut oder schlecht färbt den Gast",
+      game: { ready: "BEREIT", serve: "SERVIEREN", entrance: "EINGANG", menu: "SPEISEKARTE", pause: "PAUSE", pauseHint: "P zum Fortsetzen · ? Hilfe", dialogTitle: "Gast fragt", dialogHint: "Klick = Antwort · 12 s, sonst neutral · Gut oder schlecht färbt den Gast", fryerSign: "FRITEUSE",
         coachTag: "LEHRLING", coach0: "Ein Gast setzt sich und denkt sich was aus — die Blase über seinem Kopf IST die Bestellung. Geduld, die Brühe blubbert auch nicht schneller.",
         coach1: "Brühe ins Becken: Tasten 1–4 (oder die Töpfe links anklicken).",
         coach2: "Beilage obendrauf (mhm): A S D F G. X leert die Schüssel, R brutzelt Extra.",
@@ -1434,7 +1553,7 @@
     en: {
       hud: { night: "Night", time: "Time", currency: "€", rep: "Reputation", goal: "€ Goal" },
       shop: { stock: "Stock", upgrades: "Upgrades", price: "Price Level", nextNight: "Next Night", kitchen: "Kitchen — Noodle Bar" },
-      game: { ready: "READY", serve: "SERVE", entrance: "ENTRANCE", menu: "MENU", pause: "PAUSE", pauseHint: "P to resume · ? Help", dialogTitle: "Guest asks", dialogHint: "Click to answer · 12 s, then neutral · Good or bad colors the guest",
+      game: { ready: "READY", serve: "SERVE", entrance: "ENTRANCE", menu: "MENU", pause: "PAUSE", pauseHint: "P to resume · ? Help", dialogTitle: "Guest asks", dialogHint: "Click to answer · 12 s, then neutral · Good or bad colors the guest", fryerSign: "FRYER",
         coachTag: "APPRENTICE", coach0: "A guest sits down and thinks of something — the bubble above their head IS the order. Patience; the dashi doesn't hurry either.",
         coach1: "Pour broth: keys 1–4 (or click the pots on the left).",
         coach2: "Topping on top (mhm): A S D F G. X empties the bowl, R fries extras.",
